@@ -46,6 +46,8 @@ The course view offers course-only or full prerequisite queues. The planner alwa
 
 The browser stores named plans under `eve.personalPlans.v1`. An `eve-plan-1` JSON export contains one plan. Import creates a separate copy. Offline and hosted copies may have separate storage. Avoid destructive migrations. Currently named plans do not represent verified character skill records.
 
+The development planner's How your plans are saved panel keeps local-saving, normal-update and per-plan JSON backup guidance visible beside the plan controls. Expandable notes explain privacy, device/browser/profile limits, private browsing and separate storage for another domain or offline copy. Reading these notes does not change saved data; no storage format or migration is added.
+
 Since v1.2.1, **Add to Training Plan** opens a destination pop-up when multiple plans exist. It defaults to the active plan. Confirming a new goal or mastery update makes the destination active, so **View plan** opens it. Cancel and Escape leave the active plan and goals unchanged. With one plan, adding stays immediate. Stored plan and export formats are unchanged. See [validation notes](docs/plan-chooser-validation.md).
 
 Repeatable browser tests now live in `tests/planner.test.cjs`, with Playwright as a development-only dependency. Use the commands in README. The application itself still needs no build, server or packages. Tests create isolated contexts, use disposable plans and mock clipboard writes.

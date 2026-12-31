@@ -17,7 +17,21 @@ node --test tests/planner.test.cjs
 git diff --check
 ```
 
-The current preview passed **28 tests in Edge and 28 in Chrome**, with no browser script errors. Source comparison confirmed that course, progression, activity, skill, resource-focus and mastery data remain unchanged. The activity title, description and button content are preserved. Desktop, tablet and narrow screenshots were visually reviewed, and local documentation links resolve.
+The Home and collapsible-activities revision passed **28 tests in Edge and 28 in Chrome**, with no browser script errors. Source comparison confirmed that course, progression, activity, skill, resource-focus and mastery data remain unchanged. The activity title, description and button content are preserved. Desktop, tablet and narrow screenshots were visually reviewed, and local documentation links resolve.
+
+The subsequent My Training Plans guidance changes static markup and CSS only. Its always-visible panel covers local saving, normal website updates and JSON backups for each named plan. Expandable notes explain privacy, device/browser/profile limits, private browsing and other copies of the site. All application JavaScript and data remain unchanged. The eight relevant planner persistence, JSON round-trip, unavailable-storage and offline regressions passed in both Edge and Chrome:
+
+```powershell
+$env:CATALOG_URL = ''
+$plannerHelpTests = 'multiple plans require confirmation|overlap, reorder|new, renamed|unavailable storage|Home saved-plan|offline'
+$env:CATALOG_BROWSER = 'msedge'
+node --test --test-name-pattern=$plannerHelpTests tests/planner.test.cjs
+$env:CATALOG_BROWSER = 'chrome'
+node --test --test-name-pattern=$plannerHelpTests tests/planner.test.cjs
+git diff --check
+```
+
+Read-only browser inspection at 1,440, 760 and 360 pixels confirmed that the core guidance is visible, all four storage/privacy notes expand with Enter and collapse with Space, neither state overflows, and reading the panel leaves browser storage untouched. Screenshots use `test-results/planner-storage-WIDTH.png` and `test-results/planner-storage-expanded-WIDTH.png`.
 
 The guide now has compact footer spacing around Optional Mastery Training and the unchanged Unofficial pilot guide notice. A browser layout and DOM inspection at 1,440, 760 and 360 pixels confirmed zero paragraph margins, an 8-pixel row gap, containment of the notice, dropdowns below the guide, and no horizontal overflow. Expanded and collapsed activity layouts were also checked at each width.
 
@@ -43,7 +57,7 @@ Screenshots are written to `test-results/home-WIDTH.png`, `test-results/home-sav
 1. Extract the preview ZIP and open `index.html`. Confirm it opens Home and the address has no `#CORE-101` fragment.
 2. Confirm Home ends after its entry cards and small disclaimer. Search for Ishtar or try Start with CORE 101. Return Home and choose Explore activity paths: it should open the catalog's separate Activity paths button group below the career row. Choose an activity, then a career, and check the selected state. Confirm the Unofficial pilot guide notice is inside How to Use This Catalog and the dropdowns sit below that guide.
 3. Collapse and expand Activity paths using its heading and the keyboard. Confirm its title and subtitle stay visible, and an already selected activity and its queue stay intact. Check the tighter spacing around the usage guide's optional mastery text.
-4. Create two disposable plans or import a backup as a separate copy. Return Home, choose a plan and open it. Add a course through the destination pop-up and confirm the other plan is unchanged.
+4. In My Training Plans, read How your plans are saved and expand its privacy/storage notes. Create two disposable plans or import a backup as a separate copy. Return Home, choose a plan and open it. Add a course through the destination pop-up and confirm the other plan is unchanged.
 5. Open `index.html#SOE-201-Combat` and `index.html#Exploration-320` directly. Check Back, Forward, Home and reload.
 
 Opening an extracted file may use different storage from the hosted catalog. Export real plans before moving files or clearing browser data.

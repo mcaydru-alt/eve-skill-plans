@@ -41,6 +41,8 @@ Training times are estimates. Your existing skills, clone state, attributes and 
 
 Use **New plan** to keep separate goals for different characters or roles. The active plan saves automatically in this browser when local storage is available. **Export plan** saves a JSON backup. **Import plan** opens a separate copy. Export each plan before clearing browser data, switching devices or moving an offline copy.
 
+The **How your plans are saved** panel in My Training Plans explains that normal website updates keep saved plans. Plan contents are not uploaded or shared by the catalog, and plans do not sync between devices, browsers or browser profiles. Clearing site data or closing a private/incognito session can remove plans. A different domain uses separate storage; offline files and previews may do so too. Keep a JSON export of each named plan as a backup.
+
 The plan chooser defaults to your active plan. Adding a goal makes the destination plan active, so **View plan** opens it. **Cancel** or **Escape** closes the chooser without changing your plans. With one plan, goals are added directly.
 
 ## Sisters of EVE

@@ -72,6 +72,13 @@ header #search{justify-self:end;min-width:0;width:min(340px,100%)}
 #planner p,#planner details,#planActions{color:var(--muted);font-size:14px;margin:10px 0}
 #planner button{padding:8px 12px}
 #planner select{width:auto;max-width:100%}
+#planStorageInfo{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--mint);border-radius:8px;background:#0c1c28}
+#planStorageInfo h3{color:var(--mint)}
+#planStorageInfo p{margin:8px 0 0}
+#planStorageInfo details{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+#planStorageInfo summary{color:var(--mint);font-weight:600}
+#planStorageInfo ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+#planStorageInfo li+li{margin-top:7px}
 #planGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:18px}
 #planGrid>div{min-width:0}
 #planTotals,.goal,#planEmpty{border:1px solid var(--line);background:#0a1824;border-radius:8px;padding:16px;margin:12px 0}
@@ -165,13 +172,23 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 <div class="bar"><h2>My Training Plan</h2><button class="copy" id="browsePlan">+ Browse courses</button></div>
 <div class="line"><select id="plans" aria-label="Active plan"></select><button id="newPlan">New plan</button><button id="renamePlan">Rename</button><button id="exportPlan">Export plan</button><button id="importPlan">Import plan</button><input id="planFile" type="file" accept=".json" hidden></div>
 <p id="planStatus" role="status"></p>
+<div id="planStorageInfo" role="note" aria-labelledby="planStorageTitle">
+<h3 id="planStorageTitle">How your plans are saved</h3>
+<p>Plans save automatically in this browser when storage is available. Normal website updates keep your saved plans.</p>
+<p><b>Keep a backup:</b> use <b>Export plan</b> for each named plan to save a JSON file. <b>Import plan</b> restores a separate copy.</p>
+<details id="planStorageDetails"><summary>Privacy, devices and browser storage</summary><ul>
+<li><b>Privacy:</b> the catalog does not upload your plan contents to a server or share them with other pilots.</li>
+<li><b>Devices:</b> plans do not sync between devices, browsers or browser profiles. Each has its own storage.</li>
+<li><b>Browser data:</b> clearing this site's browser data can delete plans. Private or incognito sessions usually lose their plans when closed.</li>
+<li><b>Other copies:</b> a different website domain uses separate storage. Downloaded files and previews may also use separate storage. Export a backup before switching copies or moving an offline file.</li>
+</ul></details>
+</div>
 <div id="planEmpty"><h3>Choose your first goal</h3><p>Open a course, choose a specialization and check any optional mastery skills you want. Select <b>Add to Training Plan</b> to bring the full route here.</p></div>
 <div id="planGrid" hidden><div><div class="bar"><h3>Training priorities</h3><button id="clearPlan">Clear plan</button></div>
 <p>Drag goals or use the arrows to set your priorities. Required courses always come first. Each goal shows the levels it adds after earlier goals.</p><div id="planGoals"></div></div>
 <div><div class="bar"><h3>Combined skill queue</h3><button class="copy" id="planCopy">Copy queue</button></div>
 <div id="planTotals"></div><p>Estimates start from zero at 1,800 SP/h for Omega and 900 SP/h for Alpha. Already trained skills reduce your time in EVE.</p>
 <p id="planBatchTip">Use Import from Clipboard in EVE. Copy batches in order as space opens up.</p><div class="line" id="planBatches"></div><pre id="planQueue"></pre></div></div>
-<p>Plans stay in this browser. Export each plan before moving the file, changing devices or clearing browser data. Import opens a separate copy.</p>
 </div><div id="catalogView" hidden>
 <nav id="tabs" aria-label="Browse by career or collection"></nav>
 <details id="catalogActivities" aria-labelledby="activityChoicesTitle" open><summary id="activityChoicesTitle"><span>Activity paths</span><span id="activityChoicesHint" class="activityIntro">Follow a sequence of courses for a specific activity.</span></summary><div id="activityLinks" role="group" aria-label="Choose an activity path"></div></details>
