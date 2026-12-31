@@ -20,6 +20,10 @@ The base URL opens Home with search, CORE 101 guidance, catalog and activity ent
 
 Doctrine Fits sits beside Skill Catalog and contains only a heading and explanation. Implementing doctrine fits and their training requirements remains future work.
 
+## Current development
+
+Review the Use Offline help window before the next milestone. It provides download, extraction, startup, update and JSON plan-transfer instructions from a button beside the feedback controls. This addition is on development; its release version and timing await maintainer review.
+
 ## Next up
 
 [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next for planning. Settle profile ownership of existing plans and backward-compatible import before implementation. Its scope and release timing remain subject to maintainer decisions.

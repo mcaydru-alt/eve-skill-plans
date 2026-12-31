@@ -2,6 +2,10 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
+## Unreleased
+
+- Added a Use Offline button beside the feedback controls. Its window explains how to download the latest release ZIP, extract it, open index.html, update an offline copy, and transfer named plans with JSON backups. The guide supports keyboard navigation, Close and Escape, and leaves the current view and saved plans unchanged.
+
 ## [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.2) — 31 December 2026
 
 - Added a Home page at the base URL with search, CORE 101 guidance, catalog browsing, an activity-path entry and a saved-plan selector. Kept existing course and legacy links working directly.

@@ -59,6 +59,8 @@ Eight courses cover 13 training options for the Astero, Stratios, Odysseus and N
 
 Download the source ZIP from the [latest release](https://github.com/mcaydru-alt/eve-skill-plans/releases/latest), extract it and open `index.html` in a browser. Only external links require an internet connection.
 
+The development build adds **Use Offline** beside Report a Bug and Suggest a Skill Plan. It opens a window with the release download link, ZIP extraction and startup steps, manual update guidance, and instructions for moving each named plan with JSON export and import. Close it with **Close** or Escape. The guide also works in an offline copy; downloading releases and following external links still need an internet connection. See the [offline-help validation and review checklist](docs/offline-help-validation.md). This addition is awaiting maintainer review before release.
+
 ## Pilot feedback and bug reports
 
 [Search existing issues](https://github.com/mcaydru-alt/eve-skill-plans/issues) before you [report a bug](https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=bug_report.yml) or [suggest a skill plan](https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=skill_plan_suggestion.yml). For a course correction, include the course number, ship and selected path. For a bug, tell us what you did, what you expected, what happened and which browser you used. For a suggestion, describe what you want to train and where the current options fall short.
