@@ -8,6 +8,7 @@
 - Put all ten activity buttons in a clearly separated, collapsible Activity paths group below the catalog's career buttons. Its title and subtitle stay visible when collapsed. It starts expanded; collapsing preserves the selected path, and Home's activity entry opens it automatically. Duplicate career, activity and help sections are removed from Home.
 - Moved the subject and suggested training path dropdowns below How to Use This Catalog, placed the Unofficial pilot guide notice inside the guide, and tightened the spacing around optional mastery guidance.
 - Added Home, Skill Catalog and My Training Plans navigation with URL-aware Back, Forward and reload behavior. The Home page and existing planner continue working offline with the same storage and backup formats.
+- Added a Doctrine Fits tab beside Skill Catalog. Its heading and explanation reserve space for future corporation doctrine fits and training requirements, with direct `#doctrines` navigation and offline support.
 - Added local-saving and JSON backup guidance beside the plan controls. Expandable notes explain privacy, normal website updates, device/browser limits, private browsing and separate storage for other copies of the site.
 - Expanded the browser regression suite to cover Home, saved-plan selection, 297 current course/role links, seven legacy links and desktop, tablet and narrow layouts.
 

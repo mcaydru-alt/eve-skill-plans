@@ -65,7 +65,7 @@ header #search{justify-self:end;min-width:0;width:min(340px,100%)}
 .quick em{font-style:normal;font-weight:600;color:#eef5f9}.quick p{grid-column:1/-1;border-top:1px solid var(--line);margin:0;padding-top:8px;font-size:14px;color:#c5d7e0}.quick p em{color:var(--mint)}
 .quick .release-note{margin:0;font-size:13px;color:var(--muted)}
 
-#planGrid[hidden],#planner[hidden],#catalogView[hidden],#homeView[hidden],#search[hidden]{display:none!important}#planNav{margin-bottom:14px;gap:7px}
+#planGrid[hidden],#planner[hidden],#catalogView[hidden],#homeView[hidden],#doctrineView[hidden],#search[hidden]{display:none!important}#planNav{margin-bottom:14px;gap:7px}
 #planNav span{color:var(--muted);font-size:13px;margin-left:auto}
 #planner{background:#102130;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2vw,26px);overflow-wrap:anywhere}
 #planner .line,#planner .bar,#planActions{gap:8px}
@@ -101,7 +101,10 @@ header #search{justify-self:end;min-width:0;width:min(340px,100%)}
 #addPlanDialog .line{justify-content:flex-end;margin-top:20px}
 @media(max-width:820px){#planGrid{grid-template-columns:1fr}#planNav span{width:100%}}
 .devBadge{display:inline-block;color:var(--mint);margin-left:8px}
-body[data-view="home"] header,body[data-view="plans"] header{grid-template-columns:1fr 320px}
+body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doctrines"] header{grid-template-columns:1fr 320px}
+#doctrineView{background:#102130;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,34px);overflow-wrap:anywhere}
+#doctrineHeading{margin:0 0 12px}
+#doctrineView p{color:var(--muted);font-size:16px;line-height:1.6;max-width:78ch}
 #homeView{padding:6px 0 20px}
 #homeView section{display:block;border:0;padding:0}
 #homeView .homeHero{padding:30px clamp(20px,4vw,52px);border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at top right,#17404a80,transparent 65%),#102332}
@@ -140,8 +143,8 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 #homeView .homeFooter{color:var(--muted);font-size:13px;line-height:1.6;margin-top:18px;max-width:115ch}
 @media(max-width:1100px){.homeCards{grid-template-columns:repeat(2,minmax(0,1fr))}#activityLinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#activityLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){body[data-view="home"] header,body[data-view="plans"] header{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.homeCards{grid-template-columns:1fr;gap:12px}.homeCard{padding:20px}#homeSearchForm{flex-direction:column}.homeHero>p{font-size:16px}#homeView .homeHero{padding:22px 18px}#planNav{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px}#planNav button{min-width:0;font-size:13px;padding:8px 9px}#planNav span{grid-column:1/-1;margin-left:0;overflow-wrap:anywhere;min-width:0}body[data-view="home"] .feedback{grid-template-columns:repeat(2,minmax(0,1fr))}.devBadge{display:block;margin:3px 0 0}}
+@media(max-width:720px){body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doctrines"] header{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.homeCards{grid-template-columns:1fr;gap:12px}.homeCard{padding:20px}#homeSearchForm{flex-direction:column}.homeHero>p{font-size:16px}#homeView .homeHero{padding:22px 18px}#planNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#planNav button{min-width:0;font-size:13px;padding:8px 9px}#planNav span{grid-column:1/-1;margin-left:0;overflow-wrap:anywhere;min-width:0}body[data-view="home"] .feedback{grid-template-columns:repeat(2,minmax(0,1fr))}.devBadge{display:block;margin:3px 0 0}}
 </style></head><body data-view="home"><main>
 <header><div><small>EVE Online &nbsp; / &nbsp; 292 personal skill plans</small><h1>Skill plan catalog</h1><div class="edition"><b>Version 1.2.1</b> · Last updated <time datetime="2026-12-31">31 December 2026</time><span class="devBadge">Development preview · Home</span></div></div><div class="feedback" role="group" aria-label="Catalog feedback on GitHub">
 <a href="https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">Report a Bug</a>
@@ -149,7 +152,7 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 </div>
 <input id="search" type="search" placeholder="Search courses, skills or ships" aria-label="Search courses, skills or ships" hidden>
 </header>
-<div id="planNav" class="line" role="navigation" aria-label="Main navigation"><button class="active" id="homeTab" aria-current="page">Home</button><button id="catalogTab">Skill Catalog</button><button id="planTab">My Training Plans</button><span id="planHint"></span></div>
+<div id="planNav" class="line" role="navigation" aria-label="Main navigation"><button class="active" id="homeTab" aria-current="page">Home</button><button id="catalogTab">Skill Catalog</button><button id="doctrineTab">Doctrine Fits</button><button id="planTab">My Training Plans</button><span id="planHint"></span></div>
 <div id="homeView">
 <section class="homeHero" aria-labelledby="homeHeading">
 <small>Your next step in New Eden</small>
@@ -168,6 +171,7 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 <p id="homeStorageNotice" role="status" hidden></p>
 <p class="homeFooter"><b>Unofficial community catalog.</b> Independent of CCP Games and EVE University. Training estimates start from zero; your trained skills, attributes, and implants affect the time in game. Check your fit and current fleet doctrine before committing skill points.</p>
 </div>
+<div id="doctrineView" aria-labelledby="doctrineHeading" hidden><h2 id="doctrineHeading">Doctrine Fits</h2><p>Corporation doctrine fits and their training requirements are planned for a future update. This section will help pilots find a doctrine, review its fits, and build the required training queue.</p></div>
 <div id="planner" hidden>
 <div class="bar"><h2>My Training Plan</h2><button class="copy" id="browsePlan">+ Browse courses</button></div>
 <div class="line"><select id="plans" aria-label="Active plan"></select><button id="newPlan">New plan</button><button id="renamePlan">Rename</button><button id="exportPlan">Export plan</button><button id="importPlan">Import plan</button><input id="planFile" type="file" accept=".json" hidden></div>
@@ -514,11 +518,11 @@ for(let ref of 'E-Uni_CORE_Skill_Plans The_Magic_14 Starting_Skills Clone_states
 const oldCombatIds={'SOE 102':'SOE 101','SOE 202':'SOE 201','SOE 303':'SOE 301','SOE 304':'SOE 302','SOE 330':'SOE 320'}
 function legacy(id){return oldCombatIds[id]||({'Exploration 220':'SOE 101','Exploration 320':'SOE 201'})[id]||id}
 function courseHash(x){return x.id.replaceAll(' ','-')+(x.specializations&&x.combatSOE&&Object.keys(x.specializations).length>1?'-Combat':'')}
-let pageView='',viewScroll={home:0,catalog:0,plans:0}
+let pageView='',viewScroll={home:0,catalog:0,doctrines:0,plans:0}
 function showView(view){
  const changed=pageView!==view
  if(changed&&pageView)viewScroll[pageView]=window.scrollY
- for(const [key,id,tab] of [['home','homeView','homeTab'],['catalog','catalogView','catalogTab'],['plans','planner','planTab']]){
+ for(const [key,id,tab] of [['home','homeView','homeTab'],['catalog','catalogView','catalogTab'],['doctrines','doctrineView','doctrineTab'],['plans','planner','planTab']]){
   $(id).hidden=key!==view;$(tab).classList.toggle('active',key===view)
   if(key===view)$(tab).setAttribute('aria-current','page');else $(tab).removeAttribute('aria-current')
  }
@@ -531,6 +535,7 @@ function fromHash(){
  $('homeLinkNotice').hidden=true
  if(!hash||hash==='home'){showView('home');return}
  if(hash==='plans'){showView('plans');return}
+ if(hash==='doctrines'){showView('doctrines');return}
  if(hash==='activities'){
   $('catalogActivities').open=true
   render(selected?.id,false)
@@ -669,6 +674,7 @@ $('homeTab').onclick=()=>{
  fromHash();window.scrollTo(0,0);$('homeHeading').focus({preventScroll:true})
 }
 $('catalogTab').onclick=()=>{if(location.hash==='#catalog')fromHash();else location.hash='catalog'}
+$('doctrineTab').onclick=()=>{location.hash='doctrines'}
 $('homeSearchForm').onsubmit=e=>{
  e.preventDefault();setArea('All');subject='All';$('paths').value=''
  $('search').value=$('homeSearch').value.trim();render(undefined,false)

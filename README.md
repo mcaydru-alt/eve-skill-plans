@@ -6,7 +6,9 @@ Pick a ship or activity and build a training queue you can copy into EVE Online.
 
 ## Home page — development preview
 
-The development build opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse the catalog; explore activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog** and **My Training Plans**. The catalog contains the career controls, activity choices and usage instructions.
+The development build opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse the catalog; explore activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog**, **Doctrine Fits** and **My Training Plans**. The catalog contains the career controls, activity choices and usage instructions.
+
+**Doctrine Fits** is a placeholder beside Skill Catalog, with a heading and explanation of the planned corporation doctrine fits and training requirements. Fit management and training queues for fits are future work.
 
 **Explore activity paths** opens the Skill Catalog at its **Activity paths** section. All ten activities have individual buttons in a bordered group below the career buttons. Click the Activity paths heading, or focus it and press Enter or Space, to collapse or expand the buttons. The title and subtitle stay visible in both states. It starts expanded, and the Home activity link opens it automatically. Collapsing leaves the selected path unchanged; choosing a career clears that selection. Home keeps its search and four entry cards, with no duplicate career list, activity submenu or help section below them.
 
@@ -14,7 +16,7 @@ The catalog's **All subjects** and **Suggested training paths** dropdowns sit be
 
 If you have saved plans, select one on Home and choose **Open plan**. Selecting a name alone leaves the active plan unchanged. A first-time pilot can choose **Create your first plan** and then browse courses. Existing saves and JSON backups keep their current formats.
 
-Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#plans` and `#activities` open the catalog, planner and catalog activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
+Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#doctrines`, `#plans` and `#activities` open the catalog, Doctrine Fits placeholder, planner and catalog activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
 
 This Home page has not been merged into main or assigned a release version. See the [preview validation and review checklist](docs/home-page-validation.md).
 

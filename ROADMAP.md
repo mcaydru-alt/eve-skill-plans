@@ -18,6 +18,8 @@ Added a destination dropdown pop-up when a pilot has multiple training plans, so
 
 Build and review a compact Home page before moving into character profiles. The base URL opens Home with search and four entry cards. Career controls and the existing activity paths live in the Skill Catalog; the ten activity buttons form a separate labeled, collapsible group below the career buttons. Home's activity entry opens that group. Course and legacy links must continue opening directly, and offline use must remain available. This preview is on development and requires explicit maintainer approval before merging into main. Its release version and timing are not yet assigned.
 
+The development navigation also includes a Doctrine Fits placeholder beside Skill Catalog, containing only a heading and explanation. Implementing doctrine fits and their training requirements remains future work.
+
 ## Next up
 
 [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next for planning. Settle profile ownership of existing plans and backward-compatible import before implementation. Its scope and release timing remain subject to maintainer decisions.

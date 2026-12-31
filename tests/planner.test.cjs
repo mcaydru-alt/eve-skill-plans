@@ -428,6 +428,54 @@ test('Home, catalog, planner, Back, Forward, and reload follow their URL views',
   });
 });
 
+test('Doctrine Fits is a heading-and-explanation placeholder with working navigation and no saved-data changes', async () => {
+  await withPage({ hash: '', book: twoPlans() }, async page => {
+    assert.deepEqual(await page.locator('#planNav > button').evaluateAll(buttons => buttons.map(b => b.id)), ['homeTab', 'catalogTab', 'doctrineTab', 'planTab']);
+    await page.locator('#doctrineTab').focus();
+    await page.locator('#doctrineTab').press('Enter');
+    await expectView(page, 'doctrines');
+    assert.equal(new URL(page.url()).hash, '#doctrines');
+    assert.equal(await page.locator('#doctrineTab').getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('#doctrineHeading').textContent(), 'Doctrine Fits');
+    assert.equal(await page.locator('#doctrineView > p').textContent(), 'Corporation doctrine fits and their training requirements are planned for a future update. This section will help pilots find a doctrine, review its fits, and build the required training queue.');
+    assert.equal(await page.locator('#doctrineView > *').count(), 2);
+    assert.equal(await page.locator('#doctrineView button, #doctrineView input, #doctrineView select, #doctrineView a, #doctrineView form').count(), 0);
+    for (const id of ['homeView', 'catalogView', 'planner', 'search']) assert.equal(await page.locator('#' + id).isVisible(), false);
+    assert.deepEqual(await readBook(page), twoPlans());
+    await page.reload();
+    await expectView(page, 'doctrines');
+    await page.goBack();
+    await expectView(page, 'home');
+    await page.goForward();
+    await expectView(page, 'doctrines');
+    await page.locator('#catalogTab').click();
+    await expectView(page, 'catalog');
+    await course(page, 'SOE-201-Combat');
+    const queue = await page.locator('#queue').textContent();
+    await page.locator('#doctrineTab').click();
+    await expectView(page, 'doctrines');
+    await page.goBack();
+    await expectView(page, 'catalog');
+    assert.equal(new URL(page.url()).hash, '#SOE-201-Combat');
+    assert.equal(await page.locator('#queue').textContent(), queue);
+    await page.locator('#doctrineTab').click();
+    await page.locator('#planTab').click();
+    await expectView(page, 'plans');
+    await page.locator('#homeTab').click();
+    await expectView(page, 'home');
+    assert.deepEqual(await readBook(page), twoPlans());
+  });
+  await withPage({ offline: true, hash: 'doctrines' }, async page => {
+    await expectView(page, 'doctrines');
+    await page.reload();
+    await expectView(page, 'doctrines');
+    assert.equal(await page.locator('#doctrineHeading').isVisible(), true);
+    assert.equal(await readBook(page), null);
+    await page.locator('#homeTab').click();
+    await expectView(page, 'home');
+  });
+});
+
 test('every current course and SOE role link opens the correct catalog course', async () => {
   await withPage({ hash: '' }, async page => {
     const links = await page.evaluate(() => data.flatMap(x => Object.values(x.specializations || { default: x }).map(v => ({
@@ -695,6 +743,12 @@ for (const width of [1440, 760, 360]) {
       await page.screenshot({ path: path.join(root, 'test-results', `catalog-navigation-collapsed-${width}.png`) });
       await page.locator('#activityChoicesTitle').press('Enter');
       assert.equal(await page.locator('#activityLinks').isVisible(), true);
+      await page.locator('#doctrineTab').click();
+      await expectView(page, 'doctrines');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      const placeholder = await page.locator('#doctrineView').boundingBox();
+      assert.ok(placeholder.x >= 0 && placeholder.x + placeholder.width <= width);
+      await page.screenshot({ path: path.join(root, 'test-results', `doctrine-placeholder-${width}.png`), fullPage: true });
     });
   });
 }
