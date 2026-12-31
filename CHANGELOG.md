@@ -2,10 +2,16 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
-## Unreleased
+## [v1.1.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.1.0) — 31 December 2026
+
+- Reorganized Sisters of EVE into eight courses with 13 training options. The seven combat options moved from Pirate Ships to Sisters of EVE.
+- Added specialization-specific prerequisites, queue selection, training estimates and mastery links. Astero and Stratios exploration plans remain standalone.
+- Updated career filters for Sisters of EVE, SoCT, CONCORD and Tech III. Astero and Stratios now default to Exploration under Explorer and Combat under Enforcer and Soldier of Fortune.
+- The catalog now lists 292 courses, 854 training options and 10 activity paths. All 7,388 optional mastery recommendations are retained.
+- Clarified how to copy a personal skill plan into EVE. Added bug report and skill plan suggestion forms and linked them beside the catalog title.
 
 - Expanded the [README](README.md) with a quick start, offline instructions and guidance for reporting issues.
-- Added this changelog. No skill queues or training estimates changed.
+- Added this changelog and a Discord announcement in the docs folder.
 
 ## [v1.0.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.0.0) — 31 December 2026
 
