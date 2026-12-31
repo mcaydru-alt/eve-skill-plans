@@ -44,6 +44,10 @@ The course view offers course-only or full prerequisite queues. The planner alwa
 
 The browser stores named plans under `eve.personalPlans.v1`. An `eve-plan-1` JSON export contains one plan. Import creates a separate copy. Offline and hosted copies may have separate storage. Avoid destructive migrations. Currently named plans do not represent verified character skill records.
 
+The development branch adds a destination pop-up to **Add to Training Plan** when multiple plans exist. It defaults to the active plan. Confirming a new goal or mastery update makes the destination active, so **View plan** opens it. Cancel and Escape leave the active plan and goals unchanged. With one plan, adding stays immediate. Stored plan and export formats are unchanged. See [validation notes](docs/plan-chooser-validation.md). This enhancement has not been approved for release.
+
+Repeatable browser tests now live in `tests/planner.test.cjs`, with Playwright as a development-only dependency. Use the commands in README. The application itself still needs no build, server or packages. Tests create isolated contexts, use disposable plans and mock clipboard writes.
+
 Time estimates assume zero prior training at 1,800 SP/h Omega and 900 SP/h Alpha. Check skill-specific Alpha caps separately from the 5 million SP free training limit. Clipboard queues use one skill and numeric level per line, with optional batches of up to 150 entries.
 
 ## Useful regression examples
@@ -57,7 +61,7 @@ Time estimates assume zero prior training at 1,800 SP/h Omega and 900 SP/h Alpha
 
 1. Read [AGENTS.md](AGENTS.md). Check the branch and working tree. Preserve these two local handoff files if still untracked.
 2. Confirm GitHub access from the new session. The maintainer verified ADMIN in Windows PowerShell. The earlier sandbox could read the repo but could not use stored credentials for Git pushes. Check `gh api user --jq .login`, `gh repo view mcaydru-alt/eve-skill-plans --json viewerPermission` and `git push --dry-run origin HEAD:development` from the repository. A dry run makes no remote change. A successful real push remains separate evidence. Prefer direct Git over Chrome uploads.
-3. The next planned milestone is [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). ROADMAP still labels v1.2.0 “Next up” despite its release. Reconcile that heading during the next documentation update.
+3. The next planned milestone is [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). ROADMAP records v1.2.0 as completed and the destination chooser as current development. Review the tested enhancement before assigning a release version or starting v1.3.0 planning.
 4. Discuss profile ownership of existing plans and backward-compatible import before implementation. The intended direction is separate local characters, completed levels, remaining SP and training time, and separate mastery progress. Calculate progress by SP as well as level count. EVE SSO and read-only ESI integration are deferred to v2.0.0 after privacy review.
 
 See [ROADMAP.md](ROADMAP.md) for later milestones, [README.md](README.md) for pilot instructions and [CHANGELOG.md](CHANGELOG.md) for release history. Keep this handoff free of credentials, private pilot information and internal corporation material.

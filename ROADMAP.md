@@ -4,13 +4,15 @@
 
 We want pilots to find a goal, build a queue, and see what they can fly along the way. This is an independent community project for EVE University members and other pilots. The milestones describe planned work. Release dates depend on testing and feedback.
 
-## Next up
+## Completed
 
 ### [v1.2.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/1) — Personal Training Planner
 
-Combine courses into named plans. Keep each selected ship, specialization and optional mastery choice. Include prerequisites, remove repeated levels and calculate the combined SP, training time and clone requirements. Let pilots reorder or remove goals, save plans locally, transfer them as files and copy queues in batches.
+Released with named plans that combine courses while keeping each selected ship, specialization and optional mastery choice. The planner includes prerequisites, removes repeated levels and calculates combined SP, training time and clone requirements. Pilots can reorder or remove goals, save plans locally, transfer them as files and copy queues in batches.
 
-Before release, test overlapping goals, different routes through the same course, optional mastery, prerequisite removal, Alpha limits, mobile controls and save/restore. Confirm the original catalog still works offline.
+## Current development
+
+Before planning v1.3.0, add a destination chooser when a pilot has multiple training plans. This lets pilots add a course to another plan from the catalog. The development preview requires maintainer review before release; its release version and timing are not yet assigned.
 
 ## Planned releases
 
