@@ -1,6 +1,6 @@
 # Home page — development preview
 
-The base URL now opens Home with search and four entry points: CORE foundations, catalog browsing, activity paths and saved training plans. Home's lower career list, activity accordion and help section are removed. Its activity entry now opens the catalog, where all ten activity buttons sit in a bordered, labeled group below the career buttons. The existing navy, mint and gold styling is retained, with a gold accent separating activities from careers.
+The base URL now opens Home with search and four entry points: CORE foundations, catalog browsing, activity paths and saved training plans. Home's lower career list, activity accordion and help section are removed. Its activity entry opens the catalog, where all ten activity buttons sit in a bordered, labeled, collapsible group below the career buttons. The group starts expanded. Its title, description and activity content are unchanged. The existing navy, mint and gold styling is retained, with a gold accent separating activities from careers.
 
 The app is still one offline-capable `index.html`. Saved plans and JSON backups keep their existing formats, and all course, progression, activity, skill, resource-focus and mastery data match v1.2.1 exactly. The header identifies this as a development preview; no new release version or date is assigned. Main must wait for explicit maintainer approval of this tested preview.
 
@@ -17,21 +17,9 @@ node --test tests/planner.test.cjs
 git diff --check
 ```
 
-The full Home and activity-button revision passed **27 tests in Edge and 27 in Chrome**, with no browser script errors. The source comparison confirmed that the course, progression, activity, skill, resource-focus and mastery data are identical to v1.2.1. Desktop, tablet and narrow screenshots were visually reviewed, and local documentation links resolve.
+The current preview passed **28 tests in Edge and 28 in Chrome**, with no browser script errors. Source comparison confirmed that course, progression, activity, skill, resource-focus and mastery data remain unchanged. The activity title, description and button content are preserved. Desktop, tablet and narrow screenshots were visually reviewed, and local documentation links resolve.
 
-The follow-up layout changes move the existing subject/path row below How to Use This Catalog and place the Unofficial pilot guide notice inside that guide, after optional mastery guidance. The notice's wording is preserved. Source comparison confirms that application JavaScript and data are unchanged. The eight relevant search, filter, activity, offline and responsive regressions passed in each browser:
-
-```powershell
-$env:CATALOG_URL = ''
-$filterLayoutTests = 'search, filters|Home search|catalog career|Home activity|offline Home|Home and its entry points'
-$env:CATALOG_BROWSER = 'msedge'
-node --test --test-name-pattern=$filterLayoutTests tests/planner.test.cjs
-$env:CATALOG_BROWSER = 'chrome'
-node --test --test-name-pattern=$filterLayoutTests tests/planner.test.cjs
-git diff --check
-```
-
-A browser layout and DOM inspection at 1,440, 760 and 360 pixels also confirmed that the notice is inside the guide, the dropdowns follow the complete guide in visual and reading order, and the page has no horizontal overflow. Clean screenshots of the latest layout are saved as `test-results/catalog-notice-WIDTH.png`.
+The guide now has compact footer spacing around Optional Mastery Training and the unchanged Unofficial pilot guide notice. A browser layout and DOM inspection at 1,440, 760 and 360 pixels confirmed zero paragraph margins, an 8-pixel row gap, containment of the notice, dropdowns below the guide, and no horizontal overflow. Expanded and collapsed activity layouts were also checked at each width.
 
 The suite includes the original planner regressions and the following Home checks:
 
@@ -40,6 +28,7 @@ The suite includes the original planner regressions and the following Home check
 - Home, catalog and planner navigation follows the URL through Back, Forward and reload.
 - All 297 current course/SOE-role links open correctly, with periodic fresh reloads. All seven legacy aliases are checked from fresh navigation.
 - Existing catalog career controls remain above the separate activity group and clear a selected activity. All ten activity buttons open their existing paths, highlight the selected activity and leave saved plans unchanged. Home's activity link, direct `#activities`, Back, Forward and reload all open the catalog rather than a Home submenu.
+- Activity paths opens expanded and toggles with the mouse, Enter or Space. Collapsing hides only the activity buttons; its title and subtitle remain visible. The selected path, its course queue and saved plans remain unchanged. Home's activity link and a reload of `#activities` open the choices again. No collapse preference is written to storage.
 - Home's saved-plan selector defaults to the active plan. Changing the selection alone leaves stored data untouched; Open plan changes the active plan. Renaming and adding goals are reflected on Home and survive reload.
 - Invalid links show a useful Home message. Unavailable storage shows a visible warning, retains access to export, and protects an invalid existing save from being overwritten.
 - Offline Home search, course links, saved-plan selection and reload work with networking disabled.
@@ -47,14 +36,15 @@ The suite includes the original planner regressions and the following Home check
 
 Tests use isolated browser contexts, disposable plans and mocked clipboard writes. The original planner checks still cover overlapping routes, reordering, prerequisite-goal removal, optional mastery, independent plans, reload, JSON round trips, invalid imports, full/batched clipboard output, both course queue scopes and all four Mining 302 resource choices.
 
-Screenshots are written to `test-results/home-WIDTH.png`, `test-results/home-saved-plans-WIDTH.png` and `test-results/catalog-navigation-WIDTH.png`. The preview ZIP is created from the tested development commit, identified in its filename, and excludes dependencies, browser profiles and generated test output.
+Screenshots are written to `test-results/home-WIDTH.png`, `test-results/home-saved-plans-WIDTH.png`, `test-results/catalog-navigation-WIDTH.png` and `test-results/catalog-navigation-collapsed-WIDTH.png`. Clean review images use `catalog-activity-expanded-WIDTH.png`, `catalog-activity-collapsed-WIDTH.png` and `catalog-guide-spacing-WIDTH.png` in the same folder. The preview ZIP is created from the tested development commit, identified in its filename, and excludes dependencies, browser profiles and generated test output.
 
 ## Review checklist
 
 1. Extract the preview ZIP and open `index.html`. Confirm it opens Home and the address has no `#CORE-101` fragment.
 2. Confirm Home ends after its entry cards and small disclaimer. Search for Ishtar or try Start with CORE 101. Return Home and choose Explore activity paths: it should open the catalog's separate Activity paths button group below the career row. Choose an activity, then a career, and check the selected state. Confirm the Unofficial pilot guide notice is inside How to Use This Catalog and the dropdowns sit below that guide.
-3. Create two disposable plans or import a backup as a separate copy. Return Home, choose a plan and open it. Add a course through the destination pop-up and confirm the other plan is unchanged.
-4. Open `index.html#SOE-201-Combat` and `index.html#Exploration-320` directly. Check Back, Forward, Home and reload.
+3. Collapse and expand Activity paths using its heading and the keyboard. Confirm its title and subtitle stay visible, and an already selected activity and its queue stay intact. Check the tighter spacing around the usage guide's optional mastery text.
+4. Create two disposable plans or import a backup as a separate copy. Return Home, choose a plan and open it. Add a course through the destination pop-up and confirm the other plan is unchanged.
+5. Open `index.html#SOE-201-Combat` and `index.html#Exploration-320` directly. Check Back, Forward, Home and reload.
 
 Opening an extracted file may use different storage from the hosted catalog. Export real plans before moving files or clearing browser data.
 

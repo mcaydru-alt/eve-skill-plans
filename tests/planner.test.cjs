@@ -522,6 +522,47 @@ test('Home activity entry opens the catalog and all ten activity buttons select 
   });
 });
 
+test('Activity paths collapses by mouse and keyboard, preserves the selected path, and opens from Home', async () => {
+  await withPage({ book: twoPlans() }, async page => {
+    const chooser = page.locator('#catalogActivities');
+    const toggle = page.locator('#activityChoicesTitle');
+    const hint = page.locator('#activityChoicesHint');
+    assert.equal(await chooser.evaluate(el => el.open), true, 'Activities start expanded');
+    assert.equal(await hint.textContent(), 'Follow a sequence of courses for a specific activity.');
+    const names = await page.locator('#activityLinks button').allTextContents();
+    assert.equal(names.length, 10);
+    await page.locator('#activityLinks').getByRole('button', { name: 'Abyssal Deadspace', exact: true }).click();
+    const queue = await page.locator('#pathQueue').textContent();
+    const saved = await readBook(page);
+    const expanded = await chooser.boundingBox();
+    await toggle.click();
+    assert.equal(await chooser.evaluate(el => el.open), false);
+    assert.equal(await hint.isVisible(), true, 'Subtitle stays visible when collapsed');
+    assert.equal(await page.locator('#activityLinks').isVisible(), false);
+    assert.ok((await chooser.boundingBox()).height < expanded.height);
+    assert.equal(await page.locator('#paths').inputValue(), 'Abyssal Deadspace');
+    assert.equal(await page.locator('#activityPanel').isVisible(), true);
+    assert.equal(await page.locator('#pathQueue').textContent(), queue);
+    assert.deepEqual(await readBook(page), saved);
+    await toggle.press('Enter');
+    assert.equal(await chooser.evaluate(el => el.open), true);
+    assert.deepEqual(await page.locator('#activityLinks button').allTextContents(), names);
+    await toggle.press('Space');
+    assert.equal(await chooser.evaluate(el => el.open), false);
+    await page.locator('#homeTab').click();
+    await page.getByRole('link', { name: 'Explore activity paths', exact: true }).click();
+    await expectView(page, 'catalog');
+    assert.equal(await chooser.evaluate(el => el.open), true, 'Home opens the activity choices');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'activityChoicesTitle');
+    assert.equal(await page.locator('#pathQueue').textContent(), queue);
+    assert.deepEqual(await readBook(page), saved);
+    await toggle.click();
+    await page.reload();
+    await expectView(page, 'catalog');
+    assert.equal(await chooser.evaluate(el => el.open), true, 'The activity URL opens expanded after reload');
+  });
+});
+
 test('Home saved-plan selection opens only the chosen plan and follows edits made in the planner', async () => {
   const book = twoPlans();
   book.plans[0].goals.push({ route: [['CORE 101', '']], focus: '', mastery: [] });
@@ -644,6 +685,16 @@ for (const width of [1440, 760, 360]) {
       }
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: path.join(root, 'test-results', `catalog-navigation-${width}.png`) });
+      const openHeight = (await page.locator('#catalogActivities').boundingBox()).height;
+      await page.locator('#activityChoicesTitle').click();
+      assert.equal(await page.locator('#activityLinks').isVisible(), false);
+      assert.equal(await page.locator('#activityChoicesHint').isVisible(), true);
+      assert.ok((await page.locator('#catalogActivities').boundingBox()).height < openHeight);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: path.join(root, 'test-results', `catalog-navigation-collapsed-${width}.png`) });
+      await page.locator('#activityChoicesTitle').press('Enter');
+      assert.equal(await page.locator('#activityLinks').isVisible(), true);
     });
   });
 }

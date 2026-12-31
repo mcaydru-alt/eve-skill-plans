@@ -61,7 +61,8 @@ header #search{justify-self:end;min-width:0;width:min(340px,100%)}
 @media(max-width:990px){header{grid-template-columns:1fr 320px}header #search{grid-column:1/-1;width:100%}}
 @media(max-width:720px){header{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.feedback{grid-template-columns:1fr}}
-.quick em{font-style:normal;font-weight:600;color:#eef5f9}.quick p{grid-column:1/-1;border-top:1px solid var(--line);padding-top:9px;font-size:14px;color:#c5d7e0}.quick p em{color:var(--mint)}
+.quick{row-gap:8px}
+.quick em{font-style:normal;font-weight:600;color:#eef5f9}.quick p{grid-column:1/-1;border-top:1px solid var(--line);margin:0;padding-top:8px;font-size:14px;color:#c5d7e0}.quick p em{color:var(--mint)}
 .quick .release-note{margin:0;font-size:13px;color:var(--muted)}
 
 #planGrid[hidden],#planner[hidden],#catalogView[hidden],#homeView[hidden],#search[hidden]{display:none!important}#planNav{margin-bottom:14px;gap:7px}
@@ -122,9 +123,10 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 #homePlanSummary{margin:10px 0;font-size:13px}
 #homePlanOpen{width:100%}
 #homeStorageNotice,#homeLinkNotice{border-left:3px solid var(--gold);padding:10px 12px;color:var(--gold);font-size:14px;background:#182a34;margin:12px 0}
-#catalogActivities{display:block;margin:18px 0;padding:16px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;background:#102330;scroll-margin-top:12px}
-#catalogActivities h3{color:var(--gold);font-size:18px}
-#catalogActivities p{color:var(--muted);font-size:13px;margin:4px 0 12px}
+#catalogActivities{display:block;margin:18px 0;padding:16px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;background:#102330;color:inherit;scroll-margin-top:12px}
+#catalogActivities>summary{color:var(--gold);font-size:18px;font-weight:700}
+#catalogActivities .activityIntro{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
+#catalogActivities[open]>summary{margin-bottom:12px}
 #activityLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 #activityLinks button{min-width:0;min-height:42px;padding:9px 8px;white-space:normal;overflow-wrap:anywhere}
 #activityLinks button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -172,7 +174,7 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 <p>Plans stay in this browser. Export each plan before moving the file, changing devices or clearing browser data. Import opens a separate copy.</p>
 </div><div id="catalogView" hidden>
 <nav id="tabs" aria-label="Browse by career or collection"></nav>
-<section id="catalogActivities" aria-labelledby="activityChoicesTitle"><h3 id="activityChoicesTitle" tabindex="-1">Activity paths</h3><p>Follow a sequence of courses for a specific activity.</p><div id="activityLinks" role="group" aria-label="Choose an activity path"></div></section>
+<details id="catalogActivities" aria-labelledby="activityChoicesTitle" open><summary id="activityChoicesTitle"><span>Activity paths</span><span id="activityChoicesHint" class="activityIntro">Follow a sequence of courses for a specific activity.</span></summary><div id="activityLinks" role="group" aria-label="Choose an activity path"></div></details>
 <section class="quick" aria-labelledby="guide">
 <h3 id="guide">How to Use This Catalog</h3>
 <div><b>1</b><span><strong>Find a Skill Plan</strong> Browse by career, select a subject, or search for a specific ship or skill. New pilots should start with CORE 101.</span></div>
@@ -513,6 +515,7 @@ function fromHash(){
  if(!hash||hash==='home'){showView('home');return}
  if(hash==='plans'){showView('plans');return}
  if(hash==='activities'){
+  $('catalogActivities').open=true
   render(selected?.id,false)
   $('catalogActivities').scrollIntoView({block:'start'});$('activityChoicesTitle').focus({preventScroll:true});return
  }

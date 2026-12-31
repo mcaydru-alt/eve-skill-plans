@@ -8,7 +8,7 @@ Pick a ship or activity and build a training queue you can copy into EVE Online.
 
 The development build opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse the catalog; explore activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog** and **My Training Plans**. The catalog contains the career controls, activity choices and usage instructions.
 
-**Explore activity paths** opens the Skill Catalog at its **Activity paths** section. All ten activities have individual buttons in a bordered group below the career buttons. The selected activity is highlighted; choosing a career clears that activity selection. Home keeps its search and four entry cards, with no duplicate career list, activity submenu or help section below them.
+**Explore activity paths** opens the Skill Catalog at its **Activity paths** section. All ten activities have individual buttons in a bordered group below the career buttons. Click the Activity paths heading, or focus it and press Enter or Space, to collapse or expand the buttons. The title and subtitle stay visible in both states. It starts expanded, and the Home activity link opens it automatically. Collapsing leaves the selected path unchanged; choosing a career clears that selection. Home keeps its search and four entry cards, with no duplicate career list, activity submenu or help section below them.
 
 The catalog's **All subjects** and **Suggested training paths** dropdowns sit below **How to Use This Catalog**, before the course content. The **Unofficial pilot guide** notice is inside that guide, after the optional mastery explanation.
 
