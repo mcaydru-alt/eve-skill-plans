@@ -2,6 +2,16 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
+## [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.2) — 31 December 2026
+
+- Added a Home page at the base URL with search, CORE 101 guidance, catalog browsing, an activity-path entry and a saved-plan selector. Kept existing course and legacy links working directly.
+- Put all ten activity buttons in a clearly separated, collapsible Activity paths group below the catalog's career buttons. Its title and subtitle stay visible when collapsed. It starts expanded; collapsing preserves the selected path, and Home's activity entry opens it automatically. Duplicate career, activity and help sections are removed from Home.
+- Moved the subject and suggested training path dropdowns below How to Use This Catalog, placed the Unofficial pilot guide notice inside the guide, and tightened the spacing around optional mastery guidance.
+- Added Home, Skill Catalog and My Training Plans navigation with URL-aware Back, Forward and reload behavior. The Home page and existing planner continue working offline with the same storage and backup formats.
+- Added a Doctrine Fits tab beside Skill Catalog. Its heading and explanation reserve space for future corporation doctrine fits and training requirements, with direct `#doctrines` navigation and offline support.
+- Added local-saving and JSON backup guidance beside the plan controls. Expandable notes explain privacy, normal website updates, device/browser limits, private browsing and separate storage for other copies of the site.
+- Expanded the browser regression suite to cover Home, saved-plan selection, 297 current course/role links, seven legacy links and desktop, tablet and narrow layouts.
+
 ## [v1.2.1](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.1) — 31 December 2026
 
 - When multiple training plans exist, **Add to Training Plan** opens a pop-up with a destination dropdown. The current plan is selected initially. A successful add makes the destination active; Cancel and Escape leave plans unchanged. With one plan, adding stays immediate.

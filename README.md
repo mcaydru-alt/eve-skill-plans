@@ -2,7 +2,23 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.1, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.2, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+
+## Start from Home
+
+The site opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse the catalog; explore activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog**, **Doctrine Fits** and **My Training Plans**. The catalog contains the career controls, activity choices and usage instructions.
+
+**Doctrine Fits** is a placeholder beside Skill Catalog, with a heading and explanation of the planned corporation doctrine fits and training requirements. Fit management and training queues for fits are future work.
+
+**Explore activity paths** opens the Skill Catalog at its **Activity paths** section. All ten activities have individual buttons in a bordered group below the career buttons. Click the Activity paths heading, or focus it and press Enter or Space, to collapse or expand the buttons. The title and subtitle stay visible in both states. It starts expanded, and the Home activity link opens it automatically. Collapsing leaves the selected path unchanged; choosing a career clears that selection. Home keeps its search and four entry cards, with no duplicate career list, activity submenu or help section below them.
+
+The catalog's **All subjects** and **Suggested training paths** dropdowns sit below **How to Use This Catalog**, before the course content. The **Unofficial pilot guide** notice is inside that guide, after the optional mastery explanation.
+
+If you have saved plans, select one on Home and choose **Open plan**. Selecting a name alone leaves the active plan unchanged. A first-time pilot can choose **Create your first plan** and then browse courses. Existing saves and JSON backups keep their current formats.
+
+Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#doctrines`, `#plans` and `#activities` open the catalog, Doctrine Fits placeholder, planner and catalog activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
+
+Home and the Doctrine Fits placeholder are included in [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.2). See the [validation and review checklist](docs/home-page-validation.md).
 
 ## Copy a single course
 
@@ -26,6 +42,8 @@ Training times are estimates. Your existing skills, clone state, attributes and 
 ### Save or move a plan
 
 Use **New plan** to keep separate goals for different characters or roles. The active plan saves automatically in this browser when local storage is available. **Export plan** saves a JSON backup. **Import plan** opens a separate copy. Export each plan before clearing browser data, switching devices or moving an offline copy.
+
+The **How your plans are saved** panel in My Training Plans explains that normal website updates keep saved plans. Plan contents are not uploaded or shared by the catalog, and plans do not sync between devices, browsers or browser profiles. Clearing site data or closing a private/incognito session can remove plans. A different domain uses separate storage; offline files and previews may do so too. Keep a JSON export of each named plan as a backup.
 
 The plan chooser defaults to your active plan. Adding a goal makes the destination plan active, so **View plan** opens it. **Cancel** or **Escape** closes the chooser without changing your plans. With one plan, goals are added directly.
 
@@ -66,4 +84,4 @@ $env:CATALOG_BROWSER = 'msedge'
 npm test
 ```
 
-Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop and narrow-width screenshots under `test-results/`. To check a deployment, set `CATALOG_URL` to its catalog URL before running the tests. See [plan chooser validation](docs/plan-chooser-validation.md) for the checks and limitations of v1.2.1.
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.2 or later, including Home and Doctrine Fits. See [Home and Doctrine Fits validation](docs/home-page-validation.md) for current checks and [plan chooser validation](docs/plan-chooser-validation.md) for the v1.2.1 release checks.

@@ -1,6 +1,6 @@
 # EVE Online Skill Plan Catalog — project handoff
 
-Last reviewed 31 December 2026 for v1.2.1. This records the decisions behind the project. Consult Git history and GitHub for later changes.
+Last reviewed 31 December 2026 for v1.2.2. This records the decisions behind the project. Consult Git history and GitHub for later changes.
 
 [Live catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [Repository](https://github.com/mcaydru-alt/eve-skill-plans) · [Releases](https://github.com/mcaydru-alt/eve-skill-plans/releases) · [Milestones](https://github.com/mcaydru-alt/eve-skill-plans/milestones)
 
@@ -18,6 +18,7 @@ The audience includes brand-new pilots. Avoid assumptions based on the maintaine
 | [v1.1.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.1.0) | Grouped 13 Sisters of EVE options into eight courses. Moved seven combat options out of Pirate Ships. Revised career filters and added direct feedback links. |
 | [v1.2.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.0) | Added My Training Plan. [PR #7](https://github.com/mcaydru-alt/eve-skill-plans/pull/7) merged into main at `14e469e`. [Milestone #1](https://github.com/mcaydru-alt/eve-skill-plans/milestone/1) closed. Pages and the live planner were verified. |
 | [v1.2.1](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.1) | Added a destination dropdown pop-up when adding to multiple plans. The maintainer approved tested preview `441f9a2` for release. [Milestone #10](https://github.com/mcaydru-alt/eve-skill-plans/milestone/10) tracks this patch separately from v1.3.0. Saved-plan and export formats are unchanged. |
+| [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.2) | Added Home, catalog navigation and layout improvements, local-save guidance, and a heading-and-explanation Doctrine Fits placeholder. The maintainer explicitly approved tested preview `a96e046` for release through [milestone #11](https://github.com/mcaydru-alt/eve-skill-plans/milestone/11). Course data, saved-plan and export formats are unchanged. |
 
 At the v1.2.0 handoff, development commit `4ef15ad` and the v1.2.0 merge had the same files. The catalog still has **292 courses, 854 training options and 10 activity paths** in v1.2.1. The published **7,388 mastery recommendations** count is the sum of rows in `masteryRoutes`. The four focused Mining 302 resource options have another ten rows in `masteryResources`, counted separately. These are regression baselines, not permanent quotas.
 
@@ -40,14 +41,23 @@ The app is a self-contained `index.html` with embedded CSS, JavaScript and large
 | Training and activities | `chain`, `skillInfo`, `estimate`, `drawQueue`, `paths`, `activities`, `focusQueues` |
 | Optional upgrades | `masteryRoutes`, `masteryResources`, `courseNotices`, `showMastery` |
 | Personal planner | Search for `eve.personalPlans.v1`, then inspect `capture`, `resolve`, `validate`, `save` and `draw` |
+| Home and view navigation | `homeView`, `doctrineView`, `showView`, `fromHash`, `homePlanSummary`; `catalogActivities` and `activityLinks` provide catalog activity buttons using the existing paths |
 
 The course view offers course-only or full prerequisite queues. The planner always includes prerequisites and checked mastery. It stores the selected route as course ID and variant pairs, a resource focus and mastery levels. Re-adding an identical route can update its mastery choices. Changing priorities changes the order of first occurrence. Removing a goal retains any levels needed by remaining goals.
 
 The browser stores named plans under `eve.personalPlans.v1`. An `eve-plan-1` JSON export contains one plan. Import creates a separate copy. Offline and hosted copies may have separate storage. Avoid destructive migrations. Currently named plans do not represent verified character skill records.
 
+The planner's How your plans are saved panel keeps local-saving, normal-update and per-plan JSON backup guidance visible beside the plan controls. Expandable notes explain privacy, device/browser/profile limits, private browsing and separate storage for another domain or offline copy. Reading these notes does not change saved data; no storage format or migration is added.
+
 Since v1.2.1, **Add to Training Plan** opens a destination pop-up when multiple plans exist. It defaults to the active plan. Confirming a new goal or mastery update makes the destination active, so **View plan** opens it. Cancel and Escape leave the active plan and goals unchanged. With one plan, adding stays immediate. Stored plan and export formats are unchanged. See [validation notes](docs/plan-chooser-validation.md).
 
 Repeatable browser tests now live in `tests/planner.test.cjs`, with Playwright as a development-only dependency. Use the commands in README. The application itself still needs no build, server or packages. Tests create isolated contexts, use disposable plans and mock clipboard writes.
+
+Since v1.2.2, an empty fragment shows Home instead of automatically selecting CORE 101. Existing course and legacy fragments open the catalog directly; `#catalog` opens the catalog, `#plans` opens the planner, and `#activities` opens and focuses the catalog's activity choices. Home clears the fragment using browser history, and Back, Forward and reload honor it. A catalog view can display a selected course while retaining `#catalog`; choosing a course creates its existing course link.
+
+Doctrine Fits sits between Skill Catalog and My Training Plans in the navigation. Its `#doctrines` view contains only a heading and an explanation of future corporation doctrine fits and training requirements. It works offline and follows Back, Forward and reload without changing saved plans. Fit data, officer controls, publishing and fit-to-queue functionality remain future work requiring their own scope and approval.
+
+Home keeps search and four entry cards. Career controls and ten activity buttons belong in the catalog, with activities in a clearly separated labeled group below careers. Activity paths uses a native disclosure, initially expanded; its title and subtitle remain visible when collapsed. Collapsing leaves the selected path and plans unchanged, and the Home activity link reopens it. No collapse preference is stored. The unofficial pilot notice is inside How to Use This Catalog, after compact optional mastery guidance; the subject and suggested training path dropdowns follow the complete guide in visual and reading order. Home has no lower career list, activity accordion or help section. Its plan selector uses the same `eve.personalPlans.v1` book; choosing a name updates its goal summary, and Open plan makes that plan active. No character profiles, progress tracking, schema migration or account connection is included. The maintainer approved this Home and Doctrine Fits preview for v1.2.2. See [Home and Doctrine Fits validation](docs/home-page-validation.md).
 
 Time estimates assume zero prior training at 1,800 SP/h Omega and 900 SP/h Alpha. Check skill-specific Alpha caps separately from the 5 million SP free training limit. Clipboard queues use one skill and numeric level per line, with optional batches of up to 150 entries.
 
@@ -62,7 +72,7 @@ Time estimates assume zero prior training at 1,800 SP/h Omega and 900 SP/h Alpha
 
 1. Read [AGENTS.md](AGENTS.md). Check the branch and working tree. Preserve these two local handoff files if still untracked.
 2. Confirm GitHub access from the new session. The maintainer verified ADMIN in Windows PowerShell. The earlier sandbox could read the repo but could not use stored credentials for Git pushes. Check `gh api user --jq .login`, `gh repo view mcaydru-alt/eve-skill-plans --json viewerPermission` and `git push --dry-run origin HEAD:development` from the repository. A dry run makes no remote change. A successful real push remains separate evidence. Prefer direct Git over Chrome uploads.
-3. The next planned milestone is [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). The maintainer approved the tested destination chooser for v1.2.1. Confirm release and deployment state in GitHub before planning new work; this approval does not authorize later releases.
+3. The next planned milestone is [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). The destination chooser shipped in v1.2.1 through PR #8. The maintainer approved Home and the Doctrine Fits placeholder preview `a96e046` for v1.2.2. This approval does not authorize v1.3.0 implementation or a later release.
 4. Discuss profile ownership of existing plans and backward-compatible import before implementation. The intended direction is separate local characters, completed levels, remaining SP and training time, and separate mastery progress. Calculate progress by SP as well as level count. EVE SSO and read-only ESI integration are deferred to v2.0.0 after privacy review.
 
 See [ROADMAP.md](ROADMAP.md) for later milestones, [README.md](README.md) for pilot instructions and [CHANGELOG.md](CHANGELOG.md) for release history. Keep this handoff free of credentials, private pilot information and internal corporation material.
