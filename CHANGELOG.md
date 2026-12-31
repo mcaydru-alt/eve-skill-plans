@@ -2,6 +2,11 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
+## [v1.2.1](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.1) — 31 December 2026
+
+- When multiple training plans exist, **Add to Training Plan** opens a pop-up with a destination dropdown. The current plan is selected initially. A successful add makes the destination active; Cancel and Escape leave plans unchanged. With one plan, adding stays immediate.
+- Added repeatable browser regression tests for the planner and destination chooser. The catalog remains a standalone offline HTML file, and saved plans and JSON backups keep their existing formats.
+
 ## [v1.2.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.0) — 31 December 2026
 
 - Added **My Training Plan**. Combine courses across subjects while keeping each goal's ship, specialization and selected mastery skills.

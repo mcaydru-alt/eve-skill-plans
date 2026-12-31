@@ -4,13 +4,19 @@
 
 We want pilots to find a goal, build a queue, and see what they can fly along the way. This is an independent community project for EVE University members and other pilots. The milestones describe planned work. Release dates depend on testing and feedback.
 
-## Next up
+## Completed
 
 ### [v1.2.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/1) — Personal Training Planner
 
-Combine courses into named plans. Keep each selected ship, specialization and optional mastery choice. Include prerequisites, remove repeated levels and calculate the combined SP, training time and clone requirements. Let pilots reorder or remove goals, save plans locally, transfer them as files and copy queues in batches.
+Released with named plans that combine courses while keeping each selected ship, specialization and optional mastery choice. The planner includes prerequisites, removes repeated levels and calculates combined SP, training time and clone requirements. Pilots can reorder or remove goals, save plans locally, transfer them as files and copy queues in batches.
 
-Before release, test overlapping goals, different routes through the same course, optional mastery, prerequisite removal, Alpha limits, mobile controls and save/restore. Confirm the original catalog still works offline.
+### [v1.2.1](https://github.com/mcaydru-alt/eve-skill-plans/milestone/10) — Plan Destination Chooser
+
+Added a destination dropdown pop-up when a pilot has multiple training plans, so courses can be added to another plan from the catalog. Single-plan adding, offline use, saved plans and JSON backups retain their existing behavior. The maintainer approved the tested preview for this patch release.
+
+## Next up
+
+[v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next for planning. Settle profile ownership of existing plans and backward-compatible import before implementation. Its scope and release timing remain subject to maintainer decisions.
 
 ## Planned releases
 

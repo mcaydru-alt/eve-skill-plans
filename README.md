@@ -2,7 +2,7 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.0, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.1, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
 ## Copy a single course
 
@@ -17,7 +17,7 @@ Training times are estimates. Your existing skills, clone state, attributes and 
 
 ## Combine courses in My Training Plan
 
-1. Open a course, select your ship or role and check any optional mastery skills you want. Select **Add to Training Plan**. The planner always includes prerequisites, even when the course view shows **This course only**.
+1. Open a course, select your ship or role and check any optional mastery skills you want. Select **Add to Training Plan**. If you have multiple plans, choose the destination in the pop-up and select **Add to plan**. The planner always includes prerequisites, even when the course view shows **This course only**.
 2. Add another goal. Each goal keeps its own specialization. Adding the same route again lets you update its mastery choices.
 3. Open **My Training Plan**. Drag goals or use the arrows to change priorities. Expand **Training order** to see the required courses. Shared levels count once and stay in the queue while another goal needs them.
 4. Check the combined SP, time and clone requirements. Estimates start from zero at 1,800 SP per hour for Omega and 900 for Alpha. The planner does not read your character's skills.
@@ -26,6 +26,8 @@ Training times are estimates. Your existing skills, clone state, attributes and 
 ### Save or move a plan
 
 Use **New plan** to keep separate goals for different characters or roles. The active plan saves automatically in this browser when local storage is available. **Export plan** saves a JSON backup. **Import plan** opens a separate copy. Export each plan before clearing browser data, switching devices or moving an offline copy.
+
+The plan chooser defaults to your active plan. Adding a goal makes the destination plan active, so **View plan** opens it. **Cancel** or **Escape** closes the chooser without changing your plans. With one plan, goals are added directly.
 
 ## Sisters of EVE
 
@@ -46,3 +48,22 @@ Download the source ZIP from the [latest release](https://github.com/mcaydru-alt
 Issues are public. Crop out character details, private fleet information and chat before posting screenshots.
 
 This is an unofficial community project, independent of CCP Games and EVE University.
+
+## Development checks
+
+The catalog still runs directly from `index.html`. Browser tests use Node.js 20 or newer and Playwright:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+To use an installed Edge or Chrome instead, set `CATALOG_BROWSER` to `msedge` or `chrome` before running `npm test`; no Playwright browser download is needed. For example, in PowerShell:
+
+```powershell
+$env:CATALOG_BROWSER = 'msedge'
+npm test
+```
+
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop and narrow-width screenshots under `test-results/`. To check a deployment, set `CATALOG_URL` to its catalog URL before running the tests. See [plan chooser validation](docs/plan-chooser-validation.md) for the checks and limitations of v1.2.1.

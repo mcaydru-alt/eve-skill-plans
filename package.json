@@ -1,0 +1,10 @@
+{
+  "name": "eve-skill-plans",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/planner.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
