@@ -14,11 +14,11 @@ Released with named plans that combine courses while keeping each selected ship,
 
 Added a destination dropdown pop-up when a pilot has multiple training plans, so courses can be added to another plan from the catalog. Single-plan adding, offline use, saved plans and JSON backups retain their existing behavior. The maintainer approved the tested preview for this patch release.
 
-## Current development
+### [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/milestone/11) — Home and Doctrine Fits Placeholder
 
-Build and review a compact Home page before moving into character profiles. The base URL opens Home with search and four entry cards. Career controls and the existing activity paths live in the Skill Catalog; the ten activity buttons form a separate labeled, collapsible group below the career buttons. Home's activity entry opens that group. Course and legacy links must continue opening directly, and offline use must remain available. This preview is on development and requires explicit maintainer approval before merging into main. Its release version and timing are not yet assigned.
+The base URL opens Home with search, CORE 101 guidance, catalog and activity entries, and saved plans. Career controls and ten collapsible activity buttons live in Skill Catalog, with filters below the usage guide. The planner explains local saving and JSON backups. Existing course and legacy links, offline use and saved-plan formats are preserved. The maintainer approved preview `a96e046` for this release.
 
-The development navigation also includes a Doctrine Fits placeholder beside Skill Catalog, containing only a heading and explanation. Implementing doctrine fits and their training requirements remains future work.
+Doctrine Fits sits beside Skill Catalog and contains only a heading and explanation. Implementing doctrine fits and their training requirements remains future work.
 
 ## Next up
 

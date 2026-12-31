@@ -1,10 +1,10 @@
-# Home page — development preview
+# Home and Doctrine Fits — v1.2.2 validation
 
 The base URL now opens Home with search and four entry points: CORE foundations, catalog browsing, activity paths and saved training plans. Home's lower career list, activity accordion and help section are removed. Its activity entry opens the catalog, where all ten activity buttons sit in a bordered, labeled, collapsible group below the career buttons. The group starts expanded. Its title, description and activity content are unchanged. The existing navy, mint and gold styling is retained, with a gold accent separating activities from careers.
 
-The app is still one offline-capable `index.html`. Saved plans and JSON backups keep their existing formats, and all course, progression, activity, skill, resource-focus and mastery data match v1.2.1 exactly. The header identifies this as a development preview; no new release version or date is assigned. Main must wait for explicit maintainer approval of this tested preview.
+The app is still one offline-capable `index.html`. Saved plans and JSON backups keep their existing formats, and all course, progression, activity, skill, resource-focus and mastery data match v1.2.1 exactly. The maintainer approved tested development preview `a96e0463c8a6` for release as v1.2.2 on 31 December 2026. Release preparation updates the version and documentation and removes the preview badge; application behavior is unchanged from that approved preview.
 
-Doctrine Fits is now a fourth navigation button, beside Skill Catalog. Its `#doctrines` view contains only the agreed heading and explanation of future corporation doctrine fits and training requirements. The navigation uses two columns on narrow screens to fit all four buttons.
+Doctrine Fits is a fourth navigation button, beside Skill Catalog. Its `#doctrines` view contains only the agreed heading and explanation of future corporation doctrine fits and training requirements. The navigation uses two columns on narrow screens to fit all four buttons.
 
 ## Commands
 
@@ -19,7 +19,9 @@ node --test tests/planner.test.cjs
 git diff --check
 ```
 
-The Doctrine Fits revision passed **29 tests in Edge and 29 in Chrome**, with no browser script errors. Source comparison confirmed that course, progression, activity, skill, resource-focus and mastery data remain unchanged. The activity title, description and button content are preserved. Desktop, tablet and narrow screenshots were visually reviewed, and local documentation links resolve.
+The approved Doctrine Fits preview passed **29 tests in Edge and 29 in Chrome**, with no browser script errors. Source comparison confirmed that course, progression, activity, skill, resource-focus and mastery data remain unchanged. The activity title, description and button content are preserved. Desktop, tablet and narrow screenshots were visually reviewed, and local documentation links resolve.
+
+The final v1.2.2 release build passed the complete **29-test suite in each browser** again after version finalization and badge removal. An exact source comparison confirmed that these are the only application changes since the approved preview. Release logs are `test-results/v1.2.2-local-msedge.log` and `test-results/v1.2.2-local-chrome.log`; generated logs and screenshots are excluded from Git.
 
 After removing automatic focus from the noninteractive Doctrine Fits heading, all four affected navigation and responsive-layout tests passed again in each browser:
 
@@ -56,7 +58,7 @@ Screenshots are written to `test-results/home-WIDTH.png`, `test-results/home-sav
 
 ## Review checklist
 
-1. Extract the preview ZIP and open `index.html`. Confirm it opens Home and the address has no `#CORE-101` fragment.
+1. Extract the source or preview ZIP and open `index.html`. Confirm it opens Home and the address has no `#CORE-101` fragment.
 2. Confirm Home ends after its entry cards and small disclaimer. Search for Ishtar or try Start with CORE 101. Return Home and choose Explore activity paths: it should open the catalog's separate Activity paths button group below the career row. Choose an activity, then a career, and check the selected state. Confirm the Unofficial pilot guide notice is inside How to Use This Catalog and the dropdowns sit below that guide.
 3. Collapse and expand Activity paths using its heading and the keyboard. Confirm its title and subtitle stay visible, and an already selected activity and its queue stay intact. Check the tighter spacing around the usage guide's optional mastery text.
 4. In My Training Plans, read How your plans are saved and expand its privacy/storage notes. Create two disposable plans or import a backup as a separate copy. Return Home, choose a plan and open it. Add a course through the destination pop-up and confirm the other plan is unchanged.
@@ -65,6 +67,18 @@ Screenshots are written to `test-results/home-WIDTH.png`, `test-results/home-sav
 
 Opening an extracted file may use different storage from the hosted catalog. Export real plans before moving files or clearing browser data.
 
+## Production verification
+
+After merging, verify that the successful Pages build references the merged main commit and that the public HTML matches that commit. Run the suite against the public site in an isolated browser context:
+
+```powershell
+$env:CATALOG_URL = 'https://mcaydru-alt.github.io/eve-skill-plans/'
+$env:CATALOG_BROWSER = 'msedge'
+node --test tests/planner.test.cjs
+```
+
+The hosted checks still use disposable browser storage and mock clipboard writes. Offline cases continue to use the repository's `index.html`.
+
 ## Limits
 
-Narrow layouts are tested in desktop browser viewports. Physical mobile devices, touch interactions, screen readers, Firefox and Safari were not tested. Clipboard checks verify generated text through a mock; importing into the EVE client was not tested. This change does not independently audit current CCP requirements. The production Pages site is unchanged during preview review.
+Narrow layouts are tested in desktop browser viewports. Physical mobile devices, touch interactions, screen readers, Firefox and Safari were not tested. Clipboard checks verify generated text through a mock; importing into the EVE client was not tested. This change does not independently audit current CCP requirements.

@@ -2,11 +2,11 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.1, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.2, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
-## Home page — development preview
+## Start from Home
 
-The development build opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse the catalog; explore activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog**, **Doctrine Fits** and **My Training Plans**. The catalog contains the career controls, activity choices and usage instructions.
+The site opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse the catalog; explore activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog**, **Doctrine Fits** and **My Training Plans**. The catalog contains the career controls, activity choices and usage instructions.
 
 **Doctrine Fits** is a placeholder beside Skill Catalog, with a heading and explanation of the planned corporation doctrine fits and training requirements. Fit management and training queues for fits are future work.
 
@@ -18,7 +18,7 @@ If you have saved plans, select one on Home and choose **Open plan**. Selecting 
 
 Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#doctrines`, `#plans` and `#activities` open the catalog, Doctrine Fits placeholder, planner and catalog activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
 
-This Home page has not been merged into main or assigned a release version. See the [preview validation and review checklist](docs/home-page-validation.md).
+Home and the Doctrine Fits placeholder are included in [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.2). See the [validation and review checklist](docs/home-page-validation.md).
 
 ## Copy a single course
 
@@ -84,4 +84,4 @@ $env:CATALOG_BROWSER = 'msedge'
 npm test
 ```
 
-Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The Home preview tests require the new Home page; the public v1.2.1 catalog still uses the earlier landing behavior until a release is approved. See [Home preview validation](docs/home-page-validation.md) for current checks and [plan chooser validation](docs/plan-chooser-validation.md) for the v1.2.1 release checks.
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.2 or later, including Home and Doctrine Fits. See [Home and Doctrine Fits validation](docs/home-page-validation.md) for current checks and [plan chooser validation](docs/plan-chooser-validation.md) for the v1.2.1 release checks.

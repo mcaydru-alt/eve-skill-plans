@@ -2,7 +2,7 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
-## Unreleased
+## [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.2) — 31 December 2026
 
 - Added a Home page at the base URL with search, CORE 101 guidance, catalog browsing, an activity-path entry and a saved-plan selector. Kept existing course and legacy links working directly.
 - Put all ten activity buttons in a clearly separated, collapsible Activity paths group below the catalog's career buttons. Its title and subtitle stay visible when collapsed. It starts expanded; collapsing preserves the selected path, and Home's activity entry opens it automatically. Duplicate career, activity and help sections are removed from Home.
