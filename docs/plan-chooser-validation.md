@@ -1,8 +1,8 @@
-# Plan destination chooser — development validation
+# Plan destination chooser — v1.2.1 validation
 
-This preview adds a pop-up with a destination dropdown when **Add to Training Plan** is used with multiple plans. It defaults to the active plan. A confirmed addition or mastery update makes the destination active. Cancel and Escape discard the pending selection. A single plan retains immediate adding.
+Version 1.2.1 adds a pop-up with a destination dropdown when **Add to Training Plan** is used with multiple plans. It defaults to the active plan. A confirmed addition or mastery update makes the destination active. Cancel and Escape discard the pending selection. A single plan retains immediate adding.
 
-No course data, storage schema, or JSON export format changed. No release version or date has been assigned, and main must wait for explicit maintainer approval of the tested preview.
+No course data, storage schema, or JSON export format changed. The maintainer approved tested preview `441f9a2` for release as v1.2.1 on 31 December 2026. Finalization changes the displayed version and release documentation, and lets the same tests target a deployment with `CATALOG_URL`.
 
 ## Repeatable checks
 
@@ -32,11 +32,21 @@ Result: **13 tests passed in Edge and 13 in Chrome**, with no browser script err
 
 ## Review checklist
 
-1. Extract the preview archive and open `index.html`. Create two disposable plans using **My Training Plan → New plan**.
+1. Extract the release source archive and open `index.html`, or open the live catalog. Create two disposable plans using **My Training Plan → New plan**.
 2. Return to a course and click **Add to Training Plan**. Choose a different plan in the pop-up and confirm. Use **View plan** to inspect the result.
 3. Try Cancel and Escape, selected mastery, and a reload. Confirm that only the intended plan changes.
 
-The preview archive is made from the tested development commit; its filename includes that commit. Opening the extracted file may use separate browser storage from the hosted catalog.
+The original approved preview archive identifies its tested development commit in its filename. The release source archive comes from the v1.2.1 tag on the merged main commit. Opening an extracted file may use separate browser storage from the hosted catalog.
+
+To repeat the browser tests against the public deployment after Pages succeeds:
+
+```powershell
+$env:CATALOG_URL = 'https://mcaydru-alt.github.io/eve-skill-plans/'
+$env:CATALOG_BROWSER = 'msedge'
+node --test tests/planner.test.cjs
+```
+
+These checks use isolated contexts on the public origin. The offline test still uses the local `index.html`. Release notes record the deployed commit and the observed deployment checks.
 
 ## Limits
 

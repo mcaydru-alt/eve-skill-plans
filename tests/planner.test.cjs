@@ -18,7 +18,7 @@ before(async () => {
     res.end(html);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  base = `http://127.0.0.1:${server.address().port}/`;
+  base = process.env.CATALOG_URL || `http://127.0.0.1:${server.address().port}/`;
   browser = await chromium.launch({ channel: process.env.CATALOG_BROWSER || undefined, headless: true });
 });
 

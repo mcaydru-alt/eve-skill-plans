@@ -10,9 +10,13 @@ We want pilots to find a goal, build a queue, and see what they can fly along th
 
 Released with named plans that combine courses while keeping each selected ship, specialization and optional mastery choice. The planner includes prerequisites, removes repeated levels and calculates combined SP, training time and clone requirements. Pilots can reorder or remove goals, save plans locally, transfer them as files and copy queues in batches.
 
-## Current development
+### [v1.2.1](https://github.com/mcaydru-alt/eve-skill-plans/milestone/10) — Plan Destination Chooser
 
-Before planning v1.3.0, add a destination chooser when a pilot has multiple training plans. This lets pilots add a course to another plan from the catalog. The development preview requires maintainer review before release; its release version and timing are not yet assigned.
+Added a destination dropdown pop-up when a pilot has multiple training plans, so courses can be added to another plan from the catalog. Single-plan adding, offline use, saved plans and JSON backups retain their existing behavior. The maintainer approved the tested preview for this patch release.
+
+## Next up
+
+[v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next for planning. Settle profile ownership of existing plans and backward-compatible import before implementation. Its scope and release timing remain subject to maintainer decisions.
 
 ## Planned releases
 

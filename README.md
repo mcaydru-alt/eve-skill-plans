@@ -2,7 +2,7 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.0, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.1, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
 ## Copy a single course
 
@@ -66,4 +66,4 @@ $env:CATALOG_BROWSER = 'msedge'
 npm test
 ```
 
-Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop and narrow-width screenshots under `test-results/`. See [plan chooser validation](docs/plan-chooser-validation.md) for the checks and limitations of this development change.
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop and narrow-width screenshots under `test-results/`. To check a deployment, set `CATALOG_URL` to its catalog URL before running the tests. See [plan chooser validation](docs/plan-chooser-validation.md) for the checks and limitations of v1.2.1.
