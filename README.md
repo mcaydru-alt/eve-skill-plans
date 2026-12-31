@@ -1,10 +1,10 @@
 # EVE Online Skill Plan Catalog
 
-**[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md)
+**[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.1.0, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.0, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
-## Plan your training
+## Copy a single course
 
 1. **Pick a goal.** New pilots can start with [CORE 101](https://mcaydru-alt.github.io/eve-skill-plans/#CORE-101). For a specific ship, search by name. For a broader goal, choose a suggested training path.
 2. **Choose your route.** Check the faction, weapon system or role. For example, search for **Ishtar** and select **Gallente Drones** in Combat 410.
@@ -14,6 +14,18 @@ Pick a ship or activity and build a training queue you can copy into EVE Online.
 Optional mastery skills have a separate queue. Three stars mark a core capability, two stars a useful improvement and one star a choice for a particular fit or playstyle.
 
 Training times are estimates. Your existing skills, clone state, attributes and implants affect the time you see in game. Check your fit and current fleet doctrine before committing skill points.
+
+## Combine courses in My Training Plan
+
+1. Open a course, select your ship or role and check any optional mastery skills you want. Select **Add to Training Plan**. The planner always includes prerequisites, even when the course view shows **This course only**.
+2. Add another goal. Each goal keeps its own specialization. Adding the same route again lets you update its mastery choices.
+3. Open **My Training Plan**. Drag goals or use the arrows to change priorities. Expand **Training order** to see the required courses. Shared levels count once and stay in the queue while another goal needs them.
+4. Check the combined SP, time and clone requirements. Estimates start from zero at 1,800 SP per hour for Omega and 900 for Alpha. The planner does not read your character's skills.
+5. Select **Copy queue** or copy numbered batches of up to 150 levels in order. In EVE, use **Import from Clipboard** and check the result before training.
+
+### Save or move a plan
+
+Use **New plan** to keep separate goals for different characters or roles. The active plan saves automatically in this browser when local storage is available. **Export plan** saves a JSON backup. **Import plan** opens a separate copy. Export each plan before clearing browser data, switching devices or moving an offline copy.
 
 ## Sisters of EVE
 

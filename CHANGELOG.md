@@ -2,6 +2,15 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
+## [v1.2.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.0) — 31 December 2026
+
+- Added **My Training Plan**. Combine courses across subjects while keeping each goal's ship, specialization and selected mastery skills.
+- Include prerequisites automatically, count shared levels once and show combined SP, training time and clone requirements from zero.
+- Reorder goals by dragging or using the arrows. Remove a goal while retaining skills needed elsewhere.
+- Copy the full queue or numbered batches of up to 150 levels for EVE.
+- Save named plans in the browser and transfer individual plans using JSON export and import.
+- Added the [roadmap](ROADMAP.md) and [release milestones](https://github.com/mcaydru-alt/eve-skill-plans/milestones).
+
 ## [v1.1.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.1.0) — 31 December 2026
 
 - Reorganized Sisters of EVE into eight courses with 13 training options. The seven combat options moved from Pirate Ships to Sisters of EVE.
