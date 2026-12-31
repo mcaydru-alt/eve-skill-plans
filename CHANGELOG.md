@@ -6,6 +6,7 @@
 
 - Added a Home page at the base URL with search, CORE 101 guidance, catalog browsing, an activity-path entry and a saved-plan selector. Kept existing course and legacy links working directly.
 - Put all ten activity buttons in a clearly separated Activity paths group below the catalog's career buttons. Home's activity entry opens that catalog section; duplicate career, activity and help sections are removed from Home.
+- Moved the subject and suggested training path dropdowns below How to Use This Catalog.
 - Added Home, Skill Catalog and My Training Plans navigation with URL-aware Back, Forward and reload behavior. The Home page and existing planner continue working offline with the same storage and backup formats.
 - Expanded the browser regression suite to cover Home, saved-plan selection, 297 current course/role links, seven legacy links and desktop, tablet and narrow layouts.
 
