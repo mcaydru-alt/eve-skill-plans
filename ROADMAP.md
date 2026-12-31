@@ -20,9 +20,9 @@ The base URL opens Home with search, CORE 101 guidance, catalog and activity ent
 
 Doctrine Fits sits beside Skill Catalog and contains only a heading and explanation. Implementing doctrine fits and their training requirements remains future work.
 
-## Current development
+### [v1.2.3](https://github.com/mcaydru-alt/eve-skill-plans/milestone/12) — Use Offline Guide
 
-Review the Use Offline help window before the next milestone. It provides download, extraction, startup, update and JSON plan-transfer instructions from a button beside the feedback controls. This addition is on development; its release version and timing await maintainer review.
+Use Offline provides download, extraction, startup, update and JSON plan-transfer instructions from a button beside the feedback controls in all four views. The window supports keyboard navigation, Close and Escape without changing the current URL, queue or saved plans. The maintainer approved tested preview `420f980` for this release.
 
 ## Next up
 

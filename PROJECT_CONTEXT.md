@@ -1,6 +1,6 @@
 # EVE Online Skill Plan Catalog — project handoff
 
-Last reviewed 31 December 2026 for v1.2.2. This records the decisions behind the project. Consult Git history and GitHub for later changes.
+Last reviewed 31 December 2026 for v1.2.3. This records the decisions behind the project. Consult Git history and GitHub for later changes.
 
 [Live catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [Repository](https://github.com/mcaydru-alt/eve-skill-plans) · [Releases](https://github.com/mcaydru-alt/eve-skill-plans/releases) · [Milestones](https://github.com/mcaydru-alt/eve-skill-plans/milestones)
 
@@ -19,6 +19,7 @@ The audience includes brand-new pilots. Avoid assumptions based on the maintaine
 | [v1.2.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.0) | Added My Training Plan. [PR #7](https://github.com/mcaydru-alt/eve-skill-plans/pull/7) merged into main at `14e469e`. [Milestone #1](https://github.com/mcaydru-alt/eve-skill-plans/milestone/1) closed. Pages and the live planner were verified. |
 | [v1.2.1](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.1) | Added a destination dropdown pop-up when adding to multiple plans. The maintainer approved tested preview `441f9a2` for release. [Milestone #10](https://github.com/mcaydru-alt/eve-skill-plans/milestone/10) tracks this patch separately from v1.3.0. Saved-plan and export formats are unchanged. |
 | [v1.2.2](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.2) | Added Home, catalog navigation and layout improvements, local-save guidance, and a heading-and-explanation Doctrine Fits placeholder. The maintainer explicitly approved tested preview `a96e046` for release through [milestone #11](https://github.com/mcaydru-alt/eve-skill-plans/milestone/11). Course data, saved-plan and export formats are unchanged. |
+| [v1.2.3](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.3) | Added the Use Offline button and download, startup, update and plan-transfer guide beside the feedback controls. The maintainer explicitly approved tested preview `420f980` for release through [milestone #12](https://github.com/mcaydru-alt/eve-skill-plans/milestone/12). Course data, queues, saved-plan and export formats are unchanged. |
 
 At the v1.2.0 handoff, development commit `4ef15ad` and the v1.2.0 merge had the same files. The catalog still has **292 courses, 854 training options and 10 activity paths** in v1.2.1. The published **7,388 mastery recommendations** count is the sum of rows in `masteryRoutes`. The four focused Mining 302 resource options have another ten rows in `masteryResources`, counted separately. These are regression baselines, not permanent quotas.
 
@@ -47,7 +48,7 @@ The course view offers course-only or full prerequisite queues. The planner alwa
 
 The browser stores named plans under `eve.personalPlans.v1`. An `eve-plan-1` JSON export contains one plan. Import creates a separate copy. Offline and hosted copies may have separate storage. Avoid destructive migrations. Currently named plans do not represent verified character skill records.
 
-The development build adds Use Offline beside the two feedback links in every view. A native dialog explains downloading the latest stable release's source ZIP, extracting it, opening index.html, manual updates, and moving named plans with JSON export/import. The release link opens in another tab; reading and closing the guide preserves the current URL, queue and saved data, and native Close/Escape restores focus to the opener. The guide is awaiting review; v1.2.2 approval does not authorize merging or releasing this addition. See [offline-help validation](docs/offline-help-validation.md).
+Since v1.2.3, Use Offline sits beside the two feedback links in every view. A native dialog explains downloading the latest stable release's source ZIP, extracting it, opening index.html, manual updates, and moving named plans with JSON export/import. The release link opens in another tab; reading and closing the guide preserves the current URL, queue and saved data, and native Close/Escape restores focus to the opener. The maintainer approved preview `420f980` for this release. See [offline-help validation](docs/offline-help-validation.md).
 
 The planner's How your plans are saved panel keeps local-saving, normal-update and per-plan JSON backup guidance visible beside the plan controls. Expandable notes explain privacy, device/browser/profile limits, private browsing and separate storage for another domain or offline copy. Reading these notes does not change saved data; no storage format or migration is added.
 
@@ -74,7 +75,7 @@ Time estimates assume zero prior training at 1,800 SP/h Omega and 900 SP/h Alpha
 
 1. Read [AGENTS.md](AGENTS.md). Check the branch and working tree. Preserve these two local handoff files if still untracked.
 2. Confirm GitHub access from the new session. The maintainer verified ADMIN in Windows PowerShell. The earlier sandbox could read the repo but could not use stored credentials for Git pushes. Check `gh api user --jq .login`, `gh repo view mcaydru-alt/eve-skill-plans --json viewerPermission` and `git push --dry-run origin HEAD:development` from the repository. A dry run makes no remote change. A successful real push remains separate evidence. Prefer direct Git over Chrome uploads.
-3. The next planned milestone is [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). The destination chooser shipped in v1.2.1 through PR #8. The maintainer approved Home and the Doctrine Fits placeholder preview `a96e046` for v1.2.2. This approval does not authorize v1.3.0 implementation or a later release.
+3. The next planned milestone is [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). The destination chooser shipped in v1.2.1 through PR #8, and Home and the Doctrine Fits placeholder shipped in v1.2.2 through PR #9. The maintainer approved Use Offline preview `420f980` for v1.2.3. This approval does not authorize v1.3.0 implementation or a later release.
 4. Discuss profile ownership of existing plans and backward-compatible import before implementation. The intended direction is separate local characters, completed levels, remaining SP and training time, and separate mastery progress. Calculate progress by SP as well as level count. EVE SSO and read-only ESI integration are deferred to v2.0.0 after privacy review.
 
 See [ROADMAP.md](ROADMAP.md) for later milestones, [README.md](README.md) for pilot instructions and [CHANGELOG.md](CHANGELOG.md) for release history. Keep this handoff free of credentials, private pilot information and internal corporation material.
