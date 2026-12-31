@@ -2,6 +2,12 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
+## Unreleased
+
+- Added a Home page at the base URL with search, CORE 101 guidance, catalog browsing, all ten activity paths, career shortcuts and a saved-plan selector. Kept existing course and legacy links working directly.
+- Added Home, Skill Catalog and My Training Plans navigation with URL-aware Back, Forward and reload behavior. The Home page and existing planner continue working offline with the same storage and backup formats.
+- Expanded the browser regression suite to cover Home, saved-plan selection, 297 current course/role links, seven legacy links and desktop, tablet and narrow layouts.
+
 ## [v1.2.1](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.1) — 31 December 2026
 
 - When multiple training plans exist, **Add to Training Plan** opens a pop-up with a destination dropdown. The current plan is selected initially. A successful add makes the destination active; Cancel and Escape leave plans unchanged. With one plan, adding stays immediate.

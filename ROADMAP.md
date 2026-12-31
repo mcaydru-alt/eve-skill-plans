@@ -14,6 +14,10 @@ Released with named plans that combine courses while keeping each selected ship,
 
 Added a destination dropdown pop-up when a pilot has multiple training plans, so courses can be added to another plan from the catalog. Single-plan adding, offline use, saved plans and JSON backups retain their existing behavior. The maintainer approved the tested preview for this patch release.
 
+## Current development
+
+Build and review a compact Home page before moving into character profiles. The base URL opens Home, with search, new-pilot guidance, ship and role browsing, existing activity paths, career shortcuts and saved plans. Course and legacy links must continue opening directly, and offline use must remain available. This preview is on development and requires explicit maintainer approval before merging into main. Its release version and timing are not yet assigned.
+
 ## Next up
 
 [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next for planning. Settle profile ownership of existing plans and backward-compatible import before implementation. Its scope and release timing remain subject to maintainer decisions.

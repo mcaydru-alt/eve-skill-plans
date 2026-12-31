@@ -4,6 +4,16 @@
 
 Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.1, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
+## Home page — development preview
+
+The development build opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse a career; choose one of the ten activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog** and **My Training Plans**. Longer instructions are available under **How it works** on Home.
+
+If you have saved plans, select one on Home and choose **Open plan**. Selecting a name alone leaves the active plan unchanged. A first-time pilot can choose **Create your first plan** and then browse courses. Existing saves and JSON backups keep their current formats.
+
+Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#plans` and `#activities` open the catalog, planner and Home activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
+
+This Home page has not been merged into main or assigned a release version. See the [preview validation and review checklist](docs/home-page-validation.md).
+
 ## Copy a single course
 
 1. **Pick a goal.** New pilots can start with [CORE 101](https://mcaydru-alt.github.io/eve-skill-plans/#CORE-101). For a specific ship, search by name. For a broader goal, choose a suggested training path.
@@ -66,4 +76,4 @@ $env:CATALOG_BROWSER = 'msedge'
 npm test
 ```
 
-Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop and narrow-width screenshots under `test-results/`. To check a deployment, set `CATALOG_URL` to its catalog URL before running the tests. See [plan chooser validation](docs/plan-chooser-validation.md) for the checks and limitations of v1.2.1.
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The Home preview tests require the new Home page; the public v1.2.1 catalog still uses the earlier landing behavior until a release is approved. See [Home preview validation](docs/home-page-validation.md) for current checks and [plan chooser validation](docs/plan-chooser-validation.md) for the v1.2.1 release checks.
