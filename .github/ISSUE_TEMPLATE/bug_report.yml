@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a catalog problem, missing prerequisite, incorrect queue or training estimate.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Please [search existing issues](https://github.com/mcaydru-alt/eve-skill-plans/issues) first. Issues are public. Remove character names, chat and private fleet details from screenshots."
+  - type: input
+    id: location
+    attributes:
+      label: "Where did you see the problem?"
+      description: "Give the course number, ship and selected path if relevant. For a site issue, name the page or control."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can we reproduce it?"
+      description: "List what you clicked or searched for. For queue problems, mention whether you included prerequisites or copied optional mastery."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect?"
+      description: "For a skill correction, include the skill name and level you expected."
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "What happened instead?"
+      description: "Include any error message or the affected queue lines. You can attach a cropped screenshot here."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Browser and catalog details"
+      description: "Include your browser, device and whether you used the website or an offline copy. For training times, include Alpha or Omega and any relevant implants or attributes."
+    validations:
+      required: false

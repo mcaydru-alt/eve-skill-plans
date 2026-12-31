@@ -1,0 +1,35 @@
+name: Skill plan suggestion
+description: Suggest a new course, a training path or an improvement to an existing plan.
+title: "[Suggestion] "
+body:
+  - type: markdown
+    attributes:
+      value: "Please [search existing issues](https://github.com/mcaydru-alt/eve-skill-plans/issues) first. Issues are public. Remove character names, chat and private fleet details from screenshots."
+  - type: input
+    id: goal
+    attributes:
+      label: "What do you want to train for?"
+      description: "Name the ship, role or activity. Include the course number and selected path if you have one."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What would you add or change?"
+      description: "Describe the new plan or improvement. If you know the skills and levels, say where they belong in the training order or optional mastery."
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: "Who would benefit and why?"
+      description: "Explain what the current plans leave out and how the change would help a pilot."
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: "Supporting details"
+      description: "Add a public fit, skill requirement or reference link if useful."
+    validations:
+      required: false
