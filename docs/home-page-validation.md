@@ -19,7 +19,7 @@ git diff --check
 
 The full Home and activity-button revision passed **27 tests in Edge and 27 in Chrome**, with no browser script errors. The source comparison confirmed that the course, progression, activity, skill, resource-focus and mastery data are identical to v1.2.1. Desktop, tablet and narrow screenshots were visually reviewed, and local documentation links resolve.
 
-The subsequent dropdown placement change moves the existing subject/path row below How to Use This Catalog. Source comparison confirms that application JavaScript and data are unchanged. The eight relevant search, filter, activity, offline and responsive regressions passed in each browser:
+The follow-up layout changes move the existing subject/path row below How to Use This Catalog and place the Unofficial pilot guide notice inside that guide, after optional mastery guidance. The notice's wording is preserved. Source comparison confirms that application JavaScript and data are unchanged. The eight relevant search, filter, activity, offline and responsive regressions passed in each browser:
 
 ```powershell
 $env:CATALOG_URL = ''
@@ -31,7 +31,7 @@ node --test --test-name-pattern=$filterLayoutTests tests/planner.test.cjs
 git diff --check
 ```
 
-A browser layout and DOM inspection at 1,440, 760 and 360 pixels also confirmed that the dropdowns follow the complete usage guide in both visual and reading order. Clean screenshots are saved as `test-results/catalog-filter-order-WIDTH.png`.
+A browser layout and DOM inspection at 1,440, 760 and 360 pixels also confirmed that the notice is inside the guide, the dropdowns follow the complete guide in visual and reading order, and the page has no horizontal overflow. Clean screenshots of the latest layout are saved as `test-results/catalog-notice-WIDTH.png`.
 
 The suite includes the original planner regressions and the following Home checks:
 
@@ -52,7 +52,7 @@ Screenshots are written to `test-results/home-WIDTH.png`, `test-results/home-sav
 ## Review checklist
 
 1. Extract the preview ZIP and open `index.html`. Confirm it opens Home and the address has no `#CORE-101` fragment.
-2. Confirm Home ends after its entry cards and small disclaimer. Search for Ishtar or try Start with CORE 101. Return Home and choose Explore activity paths: it should open the catalog's separate Activity paths button group below the career row. Choose an activity, then a career, and check the selected state. Confirm All subjects and Suggested training paths are below How to Use This Catalog.
+2. Confirm Home ends after its entry cards and small disclaimer. Search for Ishtar or try Start with CORE 101. Return Home and choose Explore activity paths: it should open the catalog's separate Activity paths button group below the career row. Choose an activity, then a career, and check the selected state. Confirm the Unofficial pilot guide notice is inside How to Use This Catalog and the dropdowns sit below that guide.
 3. Create two disposable plans or import a backup as a separate copy. Return Home, choose a plan and open it. Add a course through the destination pop-up and confirm the other plan is unchanged.
 4. Open `index.html#SOE-201-Combat` and `index.html#Exploration-320` directly. Check Back, Forward, Home and reload.
 

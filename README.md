@@ -10,7 +10,7 @@ The development build opens a Home page at the base URL. Search for a ship, skil
 
 **Explore activity paths** opens the Skill Catalog at its **Activity paths** section. All ten activities have individual buttons in a bordered group below the career buttons. The selected activity is highlighted; choosing a career clears that activity selection. Home keeps its search and four entry cards, with no duplicate career list, activity submenu or help section below them.
 
-The catalog's **All subjects** and **Suggested training paths** dropdowns sit below **How to Use This Catalog**, before the course content.
+The catalog's **All subjects** and **Suggested training paths** dropdowns sit below **How to Use This Catalog**, before the course content. The **Unofficial pilot guide** notice is inside that guide, after the optional mastery explanation.
 
 If you have saved plans, select one on Home and choose **Open plan**. Selecting a name alone leaves the active plan unchanged. A first-time pilot can choose **Create your first plan** and then browse courses. Existing saves and JSON backups keep their current formats.
 
