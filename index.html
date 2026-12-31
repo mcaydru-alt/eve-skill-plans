@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVE Online | Skill plan catalog v1.2.2</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVE Online | Skill plan catalog v1.2.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09131d;color:#eef5f9;font:15px/1.48 "Segoe UI",system-ui,sans-serif;--muted:#acc1d1;--gold:#ffd18b;--mint:#72dcc7;--line:#284151}main{max-width:1410px;margin:auto;padding:24px 3vw}header,nav,.line,.wrap,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between}header{justify-content:space-between;border-top:3px solid var(--gold);padding:20px 0 15px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}h2{font-size:clamp(23px,2vw,32px);line-height:1.2;margin:8px 0}h3{font-size:17px}small,.tag,.id{font:600 12px/1.5 "Segoe UI",sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--mint)}.id{color:var(--gold)}button,input,select{font:inherit;color:inherit;background:#142939;border:1px solid #334e61;border-radius:7px;padding:9px 13px;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover,button:focus-visible,select:hover{border-color:var(--mint)}button.active,.copy{background:var(--mint);color:#092525;border-color:transparent}.copy:hover{background:#a1ecdd}input{width:340px;padding:12px}
 nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
@@ -52,15 +52,15 @@ nav b{margin-left:7px;opacity:.73}details{margin:15px 0;color:var(--muted);font-
 #courseNotice a{color:var(--mint);text-underline-offset:3px;text-decoration:underline;font-weight:600}#courseNotice a:hover,#courseNotice a:focus-visible{color:white}#courseNotice a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #card{scroll-margin-top:12px}#heading:focus{outline:none}
 .mFuture{grid-column:1/-1;margin:-6px 0 0 27px;color:#b9cddb;font-size:13px;line-height:1.65;overflow-wrap:anywhere}.mFuture a{color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:2px}.mFuture a:focus-visible{outline:2px solid var(--gold)}#mLimit{color:var(--gold);font-size:13px;line-height:1.5;max-width:56ch;margin-top:4px}@media(max-width:900px){.mFuture{margin-top:1px}}.mKey small{display:block;font-weight:400;font-size:12px;line-height:1.4;color:#bcd0df;letter-spacing:normal;text-transform:none}.mKey{gap:8px 18px;align-items:start}.mKey>span{white-space:normal;min-width:0}@media(max-width:580px){.mKey{display:grid;grid-template-columns:1fr;gap:6px}.mKey small{font-size:13px}}#mNext a{color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:3px}#mNext a:hover,#mNext a:focus-visible{color:white}.edition{color:var(--muted);font-size:13px;margin-top:2px}.edition b{color:var(--gold)}.release-note{color:#bcd0df;font-size:13px;line-height:1.5;margin:-5px 0 15px;max-width:100%}.release-note b{color:#eef5f9}
-header{display:grid;grid-template-columns:auto 320px minmax(210px,1fr);column-gap:clamp(16px,3vw,42px)}
+header{display:grid;grid-template-columns:auto 440px minmax(210px,1fr);column-gap:clamp(16px,3vw,42px)}
 header #search{justify-self:end;min-width:0;width:min(340px,100%)}
-.feedback{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.feedback a{display:flex;align-items:center;justify-content:center;text-align:center;background:#142939;border:1px solid #334e61;border-radius:7px;padding:9px 5px;font-size:14px;font-weight:600;color:inherit;text-decoration:none}
-.feedback a:hover,.feedback a:focus-visible{border-color:var(--mint);color:var(--mint)}
-.feedback a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(max-width:990px){header{grid-template-columns:1fr 320px}header #search{grid-column:1/-1;width:100%}}
+.feedback{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feedback :is(a,button){display:flex;align-items:center;justify-content:center;text-align:center;background:#142939;border:1px solid #334e61;border-radius:7px;padding:9px 5px;font-size:14px;font-weight:600;color:inherit;text-decoration:none}
+.feedback :is(a,button):hover,.feedback :is(a,button):focus-visible{border-color:var(--mint);color:var(--mint)}
+.feedback :is(a,button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:1160px){header{grid-template-columns:1fr 440px}header #search{grid-column:1/-1;width:100%}}
 @media(max-width:720px){header{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:360px){.feedback{grid-template-columns:1fr}}
+@media(max-width:480px){.feedback{grid-template-columns:repeat(2,minmax(0,1fr))}.feedback #useOffline{grid-column:1/-1}}
 .quick{row-gap:8px}
 .quick em{font-style:normal;font-weight:600;color:#eef5f9}.quick p{grid-column:1/-1;border-top:1px solid var(--line);margin:0;padding-top:8px;font-size:14px;color:#c5d7e0}.quick p em{color:var(--mint)}
 .quick .release-note{margin:0;font-size:13px;color:var(--muted)}
@@ -99,8 +99,20 @@ header #search{justify-self:end;min-width:0;width:min(340px,100%)}
 #addPlanDialog label{display:block;margin-bottom:6px;font-weight:600}
 #addPlanDialog select{display:block;width:100%;min-width:0}
 #addPlanDialog .line{justify-content:flex-end;margin-top:20px}
+#offlineDialog{width:min(640px,calc(100% - 26px));max-height:calc(100% - 26px);overflow:auto;background:#102332;color:#eef5f9;border:1px solid #355566;border-radius:12px;padding:clamp(18px,3vw,26px);overflow-wrap:anywhere}
+#offlineDialog::backdrop{background:#030b12b3}
+#offlineDialog h2{font-size:25px;margin:0 0 10px}
+#offlineDialog p,#offlineDialog li{color:var(--muted);font-size:15px;line-height:1.6}
+#offlineDialog p{margin:0 0 16px}
+#offlineDialog ol{margin:16px 0;padding-left:24px}
+#offlineDialog li+li{margin-top:12px}
+#offlineDialog strong{color:#eef5f9}
+#offlineDialog a{color:var(--mint);text-underline-offset:3px}
+#offlineDialog .offlineNote{border-left:3px solid var(--mint);background:#0c1c28;padding:12px;border-radius:4px}
+#offlineDialog form{display:flex;justify-content:flex-end;margin-top:18px}
+#offlineDialog :is(a,button):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:820px){#planGrid{grid-template-columns:1fr}#planNav span{width:100%}}
-body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doctrines"] header{grid-template-columns:1fr 320px}
+body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doctrines"] header{grid-template-columns:1fr 440px}
 #doctrineView{background:#102130;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,34px);overflow-wrap:anywhere}
 #doctrineHeading{margin:0 0 12px}
 #doctrineView p{color:var(--muted);font-size:16px;line-height:1.6;max-width:78ch}
@@ -143,11 +155,12 @@ body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doc
 @media(max-width:1100px){.homeCards{grid-template-columns:repeat(2,minmax(0,1fr))}#activityLinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#activityLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doctrines"] header{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.homeCards{grid-template-columns:1fr;gap:12px}.homeCard{padding:20px}#homeSearchForm{flex-direction:column}.homeHero>p{font-size:16px}#homeView .homeHero{padding:22px 18px}#planNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#planNav button{min-width:0;font-size:13px;padding:8px 9px}#planNav span{grid-column:1/-1;margin-left:0;overflow-wrap:anywhere;min-width:0}body[data-view="home"] .feedback{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.homeCards{grid-template-columns:1fr;gap:12px}.homeCard{padding:20px}#homeSearchForm{flex-direction:column}.homeHero>p{font-size:16px}#homeView .homeHero{padding:22px 18px}#planNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#planNav button{min-width:0;font-size:13px;padding:8px 9px}#planNav span{grid-column:1/-1;margin-left:0;overflow-wrap:anywhere;min-width:0}}
 </style></head><body data-view="home"><main>
-<header><div><small>EVE Online &nbsp; / &nbsp; 292 personal skill plans</small><h1>Skill plan catalog</h1><div class="edition"><b>Version 1.2.2</b> · Last updated <time datetime="2026-12-31">31 December 2026</time></div></div><div class="feedback" role="group" aria-label="Catalog feedback on GitHub">
+<header><div><small>EVE Online &nbsp; / &nbsp; 292 personal skill plans</small><h1>Skill plan catalog</h1><div class="edition"><b>Version 1.2.3</b> · Last updated <time datetime="2026-12-31">31 December 2026</time></div></div><div class="feedback" role="group" aria-label="Catalog feedback and offline help">
 <a href="https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">Report a Bug</a>
 <a href="https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=skill_plan_suggestion.yml" target="_blank" rel="noopener noreferrer">Suggest a Skill Plan</a>
+<button type="button" id="useOffline" aria-haspopup="dialog" aria-controls="offlineDialog">Use Offline</button>
 </div>
 <input id="search" type="search" placeholder="Search courses, skills or ships" aria-label="Search courses, skills or ships" hidden>
 </header>
@@ -225,6 +238,19 @@ body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doc
 <div hidden id="empty">No matching courses. <button id="reset">Show all courses</button></div></div>
 <details><summary>Reference pages at EVE University</summary><div id="refs"></div></details></div><div id="toast" role="status" hidden></div>
 </main>
+<dialog id="offlineDialog" aria-labelledby="offlineTitle" aria-describedby="offlineIntro">
+<h2 id="offlineTitle">Use the catalog offline</h2>
+<p id="offlineIntro">Download a copy once, then browse courses and build training plans without an internet connection.</p>
+<ol>
+<li><strong>Download the tool.</strong> Open the <a id="offlineReleaseLink" href="https://github.com/mcaydru-alt/eve-skill-plans/releases/latest" target="_blank" rel="noopener noreferrer">latest release on GitHub</a>. Under <strong>Assets</strong>, choose <strong>Source code (zip)</strong>.</li>
+<li><strong>Extract the ZIP.</strong> Unzip it into a folder before opening the tool.</li>
+<li><strong>Open index.html.</strong> Inside the extracted folder, open <strong>index.html</strong> in your browser. No installation or account is needed.</li>
+<li><strong>Update when you want.</strong> Download and extract a newer release to update your offline copy; it does not update automatically.</li>
+</ol>
+<p class="offlineNote"><strong>Taking your plans offline?</strong> Your online and offline copies may use separate browser storage. In My Training Plans, use <strong>Export plan</strong> for each named plan, then <strong>Import plan</strong> in the offline copy. Keep the JSON files as backups before moving or replacing files.</p>
+<p>Downloads, updates, feedback and external reference links need an internet connection.</p>
+<form method="dialog"><button type="submit" id="closeOffline">Close</button></form>
+</dialog>
 <dialog id="addPlanDialog" aria-labelledby="addPlanTitle" aria-describedby="addPlanSummary">
 <form id="addPlanForm">
 <h2 id="addPlanTitle">Add to Training Plan</h2>
@@ -668,6 +694,7 @@ function showMastery(){
  update()
 }
 
+$('useOffline').onclick=()=>$('offlineDialog').showModal()
 $('homeTab').onclick=()=>{
  if(location.hash)history.pushState(null,'',location.href.split('#')[0])
  fromHash();window.scrollTo(0,0);$('homeHeading').focus({preventScroll:true})

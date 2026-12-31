@@ -428,6 +428,57 @@ test('Home, catalog, planner, Back, Forward, and reload follow their URL views',
   });
 });
 
+test('Use Offline opens a keyboard-accessible guide from every view without changing courses or saved plans', async () => {
+  await withPage({ hash: 'SOE-201-Combat', book: twoPlans() }, async page => {
+    const originalUrl = page.url();
+    const originalQueue = await page.locator('#queue').textContent();
+    await page.locator('#useOffline').focus();
+    await page.locator('#useOffline').press('Enter');
+    await page.locator('#offlineDialog').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#offlineDialog').evaluate(e => e.matches(':modal')), true);
+    assert.equal(await page.locator('#offlineDialog').getAttribute('aria-labelledby'), 'offlineTitle');
+    const releaseLink = page.locator('#offlineReleaseLink');
+    assert.equal(await releaseLink.getAttribute('href'), 'https://github.com/mcaydru-alt/eve-skill-plans/releases/latest');
+    assert.equal(await releaseLink.getAttribute('target'), '_blank');
+    assert.match(await releaseLink.getAttribute('rel'), /noopener/);
+    assert.equal(await releaseLink.evaluate(e => e === document.activeElement), true);
+    await page.locator('#homeTab').focus();
+    assert.equal(await page.evaluate(() => document.activeElement.closest('dialog')?.id), 'offlineDialog', 'Background controls cannot take modal focus');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('#closeOffline').evaluate(e => e === document.activeElement), true);
+    await page.keyboard.press('Shift+Tab');
+    assert.equal(await releaseLink.evaluate(e => e === document.activeElement), true);
+    await page.keyboard.press('Escape');
+    await page.locator('#offlineDialog').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#useOffline').evaluate(e => e === document.activeElement), true);
+    assert.equal(page.url(), originalUrl);
+    assert.equal(await page.locator('#queue').textContent(), originalQueue);
+    assert.deepEqual(await readBook(page), twoPlans());
+    for (const [tab, view] of [['homeTab', 'home'], ['catalogTab', 'catalog'], ['doctrineTab', 'doctrines'], ['planTab', 'plans']]) {
+      await page.locator('#' + tab).click();
+      await expectView(page, view);
+      const url = page.url();
+      await page.locator('#useOffline').click();
+      await page.locator('#offlineDialog').waitFor({ state: 'visible' });
+      await page.locator('#closeOffline').click();
+      await page.locator('#offlineDialog').waitFor({ state: 'hidden' });
+      await expectView(page, view);
+      assert.equal(page.url(), url);
+      assert.equal(await page.locator('#useOffline').evaluate(e => e === document.activeElement), true);
+      assert.deepEqual(await readBook(page), twoPlans());
+    }
+  });
+  await withPage({ hash: '', offline: true }, async page => {
+    await page.locator('#useOffline').click();
+    await page.locator('#offlineDialog').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#offlineReleaseLink').isVisible(), true);
+    await page.locator('#closeOffline').click();
+    await page.locator('#offlineDialog').waitFor({ state: 'hidden' });
+    assert.equal(await readBook(page), null, 'Reading the offline guide does not create a plan');
+    await expectView(page, 'home');
+  });
+});
+
 test('Doctrine Fits is a heading-and-explanation placeholder with working navigation and no saved-data changes', async () => {
   await withPage({ hash: '', book: twoPlans() }, async page => {
     assert.deepEqual(await page.locator('#planNav > button').evaluateAll(buttons => buttons.map(b => b.id)), ['homeTab', 'catalogTab', 'doctrineTab', 'planTab']);
@@ -707,6 +758,20 @@ for (const width of [1440, 760, 360]) {
       }
       await mkdir(path.join(root, 'test-results'), { recursive: true });
       await page.screenshot({ path: path.join(root, 'test-results', `home-${width}.png`), fullPage: true });
+      for (const control of await page.locator('.feedback > *').all()) {
+        const box = await control.boundingBox();
+        assert.ok(box.x >= 0 && box.x + box.width <= width, 'Feedback and offline controls fit');
+      }
+      await page.locator('#useOffline').click();
+      const guide = await page.locator('#offlineDialog').boundingBox();
+      assert.ok(guide.x >= 0 && guide.x + guide.width <= width, 'Offline guide fits horizontally');
+      assert.ok(guide.y >= 0 && guide.y + guide.height <= 1000, 'Offline guide fits vertically');
+      assert.equal(await page.locator('#offlineDialog').evaluate(e => e.scrollWidth <= e.clientWidth), true);
+      await page.screenshot({ path: path.join(root, 'test-results', `use-offline-${width}.png`) });
+      await page.locator('#closeOffline').scrollIntoViewIfNeeded();
+      await page.locator('#closeOffline').click();
+      await page.locator('#offlineDialog').waitFor({ state: 'hidden' });
+      assert.equal(await readBook(page), null);
       const book = twoPlans();
       book.plans[1].name = 'Long plan name '.repeat(5).slice(0, 70);
       book.index = 1;

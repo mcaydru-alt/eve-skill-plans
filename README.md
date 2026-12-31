@@ -2,7 +2,7 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.2, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.3, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
 ## Start from Home
 
@@ -59,6 +59,8 @@ Eight courses cover 13 training options for the Astero, Stratios, Odysseus and N
 
 Download the source ZIP from the [latest release](https://github.com/mcaydru-alt/eve-skill-plans/releases/latest), extract it and open `index.html` in a browser. Only external links require an internet connection.
 
+Select **Use Offline** beside Report a Bug and Suggest a Skill Plan for the release download link, ZIP extraction and startup steps, manual update guidance, and instructions for moving each named plan with JSON export and import. Close the window with **Close** or Escape. The guide also works in an offline copy; downloading releases and following external links still need an internet connection. This guide is included in [v1.2.3](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.3). See the [offline-help validation and review checklist](docs/offline-help-validation.md).
+
 ## Pilot feedback and bug reports
 
 [Search existing issues](https://github.com/mcaydru-alt/eve-skill-plans/issues) before you [report a bug](https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=bug_report.yml) or [suggest a skill plan](https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=skill_plan_suggestion.yml). For a course correction, include the course number, ship and selected path. For a bug, tell us what you did, what you expected, what happened and which browser you used. For a suggestion, describe what you want to train and where the current options fall short.
@@ -84,4 +86,4 @@ $env:CATALOG_BROWSER = 'msedge'
 npm test
 ```
 
-Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.2 or later, including Home and Doctrine Fits. See [Home and Doctrine Fits validation](docs/home-page-validation.md) for current checks and [plan chooser validation](docs/plan-chooser-validation.md) for the v1.2.1 release checks.
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.3 or later, including Home, Doctrine Fits and Use Offline. See [offline-help validation](docs/offline-help-validation.md), [Home and Doctrine Fits validation](docs/home-page-validation.md), and [plan chooser validation](docs/plan-chooser-validation.md) for the relevant release checks.
