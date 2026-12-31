@@ -353,6 +353,8 @@ test('root opens Home without selecting a course or writing saved data', async (
     assert.equal(await page.locator('#planner').isVisible(), false);
     assert.equal(await page.locator('#search').isVisible(), false);
     assert.equal(await page.locator('#homeSearch').isVisible(), true);
+    assert.equal(await page.locator('#homeView .homeCard').count(), 4);
+    assert.equal(await page.locator('#homeCareers, #homeActivities, #homeHelp').count(), 0);
     assert.equal(await page.locator('#homePlanChoice').isVisible(), false);
     assert.equal(await page.locator('#homePlanOpen').textContent(), 'Create your first plan');
     assert.equal(await readBook(page), null);
@@ -464,39 +466,57 @@ test('all seven legacy links still open their expected SOE course and role direc
   });
 });
 
-test('each Home career shortcut applies its existing catalog filter', async () => {
+test('catalog career buttons remain above the separate activity group and clear selected activities', async () => {
   await withPage({ hash: '', book: twoPlans() }, async page => {
-    for (const [title, group] of [
-      ['Combat & missions', 'Enforcer'], ['Fleet combat', 'Soldier of Fortune'],
-      ['Mining & industry', 'Industrialist'], ['Exploration', 'Explorer'],
-      ['Ships', 'Ships'], ['Support', 'Support']
-    ]) {
-      await page.locator('#homeCareerLinks').getByRole('button', { name: title, exact: true }).click();
+    await page.locator('#homeBrowse').click();
+    await expectView(page, 'catalog');
+    const careers = await page.locator('#tabs').boundingBox();
+    const activities = await page.locator('#catalogActivities').boundingBox();
+    assert.ok(activities.y >= careers.y + careers.height + 12, 'Activity group is separated below careers');
+    assert.equal(await page.locator('#catalogActivities').getAttribute('aria-labelledby'), 'activityChoicesTitle');
+    for (const group of ['CORE', 'Enforcer', 'Soldier of Fortune', 'Industrialist', 'Explorer', 'Ships', 'Support']) {
+      await page.locator('#activityLinks').getByRole('button', { name: 'Abyssal Deadspace', exact: true }).click();
+      await page.locator('#tabs').getByRole('button', { name: group, exact: true }).click();
       await expectView(page, 'catalog');
       assert.equal(await page.locator('#tabs button.active').textContent(), group);
       assert.ok(await page.locator('#list button').count());
-      await page.locator('#homeTab').click();
-      await expectView(page, 'home');
+      assert.equal(await page.locator('#activityLinks button').count(), 10);
+      assert.equal(await page.locator('#activityLinks button[aria-pressed=true]').count(), 0);
+      assert.equal(await page.locator('#activityPanel').isVisible(), false);
     }
     assert.deepEqual(await readBook(page), twoPlans());
   });
 });
 
-test('all ten Home activity shortcuts open their existing path without editing plans', async () => {
+test('Home activity entry opens the catalog and all ten activity buttons select their existing paths', async () => {
   await withPage({ hash: '', book: twoPlans() }, async page => {
     await page.getByRole('link', { name: 'Explore activity paths', exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('#homeActivities').open);
+    await expectView(page, 'catalog');
+    assert.equal(await page.locator('#homeView').isVisible(), false);
+    assert.equal(await page.locator('#catalogActivities').isVisible(), true);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'activityChoicesTitle');
     assert.equal(new URL(page.url()).hash, '#activities');
-    const names = await page.locator('#homeActivityLinks button').allTextContents();
+    await page.reload();
+    await expectView(page, 'catalog');
+    assert.equal(new URL(page.url()).hash, '#activities');
+    await page.goBack();
+    await expectView(page, 'home');
+    await page.goForward();
+    await expectView(page, 'catalog');
+    const names = await page.locator('#activityLinks button').allTextContents();
     assert.equal(names.length, 10);
     for (const name of names) {
-      await page.locator('#homeActivityLinks').getByRole('button', { name, exact: true }).click();
+      await page.locator('#activityLinks').getByRole('button', { name, exact: true }).click();
       await expectView(page, 'catalog');
       assert.equal(await page.locator('#paths').inputValue(), name);
       assert.equal(await page.locator('#activityPanel').isVisible(), true);
       assert.ok(await page.locator('#pathSteps button').count());
+      assert.equal(await page.locator('#activityLinks button[aria-pressed=true]').count(), 1);
+      assert.equal(await page.locator('#activityLinks').getByRole('button', { name, exact: true }).getAttribute('aria-pressed'), 'true');
       await page.locator('#homeTab').click();
       await expectView(page, 'home');
+      await page.getByRole('link', { name: 'Explore activity paths', exact: true }).click();
+      await expectView(page, 'catalog');
     }
     assert.deepEqual(await readBook(page), twoPlans());
   });
@@ -590,7 +610,7 @@ for (const width of [1440, 760, 360]) {
   test(`Home and its entry points fit at ${width}px`, async () => {
     await withPage({ hash: '', viewport: { width, height: 1000 } }, async page => {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-      for (const selector of ['#homeSearch', '#homeSearchForm button', '.homeCard', '#homeCareerLinks']) {
+      for (const selector of ['#homeSearch', '#homeSearchForm button', '.homeCard']) {
         for (const item of await page.locator(selector).all()) {
           const box = await item.boundingBox();
           assert.ok(box.x >= 0 && box.x + box.width <= width, selector + ' fits the viewport');
@@ -614,6 +634,16 @@ for (const width of [1440, 760, 360]) {
       await submitChooser(page, 1);
       assert.equal((await readBook(page)).plans[0].goals.length, 0);
       assert.deepEqual((await readBook(page)).plans[1].goals[0].route.at(-1), ['Combat 410', 'Gallente Drones']);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'Catalog activity buttons fit');
+      const careers = await page.locator('#tabs').boundingBox();
+      const activities = await page.locator('#catalogActivities').boundingBox();
+      assert.ok(activities.y >= careers.y + careers.height + 12, 'Activities are separated below careers');
+      for (const item of await page.locator('#activityLinks button').all()) {
+        const box = await item.boundingBox();
+        assert.ok(box.x >= 0 && box.x + box.width <= width, 'Activity button fits the viewport');
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: path.join(root, 'test-results', `catalog-navigation-${width}.png`) });
     });
   });
 }

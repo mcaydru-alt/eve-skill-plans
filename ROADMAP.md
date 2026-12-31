@@ -16,7 +16,7 @@ Added a destination dropdown pop-up when a pilot has multiple training plans, so
 
 ## Current development
 
-Build and review a compact Home page before moving into character profiles. The base URL opens Home, with search, new-pilot guidance, ship and role browsing, existing activity paths, career shortcuts and saved plans. Course and legacy links must continue opening directly, and offline use must remain available. This preview is on development and requires explicit maintainer approval before merging into main. Its release version and timing are not yet assigned.
+Build and review a compact Home page before moving into character profiles. The base URL opens Home with search and four entry cards. Career controls and the existing activity paths live in the Skill Catalog; the ten activity buttons form a separate labeled group below the career buttons. Home's activity entry opens that group. Course and legacy links must continue opening directly, and offline use must remain available. This preview is on development and requires explicit maintainer approval before merging into main. Its release version and timing are not yet assigned.
 
 ## Next up
 

@@ -6,11 +6,13 @@ Pick a ship or activity and build a training queue you can copy into EVE Online.
 
 ## Home page — development preview
 
-The development build opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse a career; choose one of the ten activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog** and **My Training Plans**. Longer instructions are available under **How it works** on Home.
+The development build opens a Home page at the base URL. Search for a ship, skill or course; start with CORE 101; browse the catalog; explore activity paths; or open a saved training plan. The main navigation offers **Home**, **Skill Catalog** and **My Training Plans**. The catalog contains the career controls, activity choices and usage instructions.
+
+**Explore activity paths** opens the Skill Catalog at its **Activity paths** section. All ten activities have individual buttons in a bordered group below the career buttons. The selected activity is highlighted; choosing a career clears that activity selection. Home keeps its search and four entry cards, with no duplicate career list, activity submenu or help section below them.
 
 If you have saved plans, select one on Home and choose **Open plan**. Selecting a name alone leaves the active plan unchanged. A first-time pilot can choose **Create your first plan** and then browse courses. Existing saves and JSON backups keep their current formats.
 
-Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#plans` and `#activities` open the catalog, planner and Home activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
+Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#plans` and `#activities` open the catalog, planner and catalog activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
 
 This Home page has not been merged into main or assigned a release version. See the [preview validation and review checklist](docs/home-page-validation.md).
 

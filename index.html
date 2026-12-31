@@ -121,18 +121,17 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 #homePlanSummary{margin:10px 0;font-size:13px}
 #homePlanOpen{width:100%}
 #homeStorageNotice,#homeLinkNotice{border-left:3px solid var(--gold);padding:10px 12px;color:var(--gold);font-size:14px;background:#182a34;margin:12px 0}
-#homeCareers h3{margin-bottom:6px;font-size:19px}
-#homeCareers p{color:var(--muted);font-size:14px;margin-bottom:12px}
-#homeCareerLinks{display:flex;flex-wrap:wrap;gap:8px}
-#homeActivities,#homeHelp{border:1px solid var(--line);background:#0e1e2a;border-radius:10px;margin:18px 0;padding:14px 18px}
-#homeActivities summary,#homeHelp summary{color:var(--mint);font-weight:600}
-#homeActivityLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 2px}
-#homeHelp p{margin:12px 0 0;color:var(--muted);max-width:100ch}
-#homeHelp ol{padding-left:22px;margin:12px 0;line-height:1.8}
+#catalogActivities{display:block;margin:18px 0;padding:16px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;background:#102330;scroll-margin-top:12px}
+#catalogActivities h3{color:var(--gold);font-size:18px}
+#catalogActivities p{color:var(--muted);font-size:13px;margin:4px 0 12px}
+#activityLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#activityLinks button{min-width:0;min-height:42px;padding:9px 8px;white-space:normal;overflow-wrap:anywhere}
+#activityLinks button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #homeView .homeFooter{color:var(--muted);font-size:13px;line-height:1.6;margin-top:18px;max-width:115ch}
-@media(max-width:1100px){.homeCards{grid-template-columns:repeat(2,minmax(0,1fr))}#homeActivityLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.homeCards{grid-template-columns:repeat(2,minmax(0,1fr))}#activityLinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#activityLinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){body[data-view="home"] header,body[data-view="plans"] header{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.homeCards{grid-template-columns:1fr;gap:12px}.homeCard{padding:20px}#homeSearchForm{flex-direction:column}.homeHero>p{font-size:16px}#homeView .homeHero{padding:22px 18px}#homeActivityLinks{grid-template-columns:1fr}#planNav{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px}#planNav button{min-width:0;font-size:13px;padding:8px 9px}#planNav span{grid-column:1/-1;margin-left:0;overflow-wrap:anywhere;min-width:0}body[data-view="home"] .feedback{grid-template-columns:repeat(2,minmax(0,1fr))}.devBadge{display:block;margin:3px 0 0}}
+@media(max-width:620px){.homeCards{grid-template-columns:1fr;gap:12px}.homeCard{padding:20px}#homeSearchForm{flex-direction:column}.homeHero>p{font-size:16px}#homeView .homeHero{padding:22px 18px}#planNav{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px}#planNav button{min-width:0;font-size:13px;padding:8px 9px}#planNav span{grid-column:1/-1;margin-left:0;overflow-wrap:anywhere;min-width:0}body[data-view="home"] .feedback{grid-template-columns:repeat(2,minmax(0,1fr))}.devBadge{display:block;margin:3px 0 0}}
 </style></head><body data-view="home"><main>
 <header><div><small>EVE Online &nbsp; / &nbsp; 292 personal skill plans</small><h1>Skill plan catalog</h1><div class="edition"><b>Version 1.2.1</b> · Last updated <time datetime="2026-12-31">31 December 2026</time><span class="devBadge">Development preview · Home</span></div></div><div class="feedback" role="group" aria-label="Catalog feedback on GitHub">
 <a href="https://github.com/mcaydru-alt/eve-skill-plans/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer">Report a Bug</a>
@@ -157,9 +156,6 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 <div class="homeCard"><small>04 · Keep your goals together</small><h3>My Training Plans</h3><p>Combine courses for a character or role, set priorities, and keep a queue you can export.</p><div class="homeAction"><div id="homePlanChoice" hidden><label for="homePlanSelect">Choose a saved plan</label><select id="homePlanSelect"></select></div><p id="homePlanSummary"></p><button id="homePlanOpen">Create your first plan</button></div></div>
 </div>
 <p id="homeStorageNotice" role="status" hidden></p>
-<section id="homeCareers" aria-labelledby="homeCareerTitle"><h3 id="homeCareerTitle">Browse by career</h3><p>Explore a career, then narrow your choices in the catalog.</p><div id="homeCareerLinks"></div></section>
-<details id="homeActivities"><summary>Activity paths · 10 ways to get started</summary><div id="homeActivityLinks"></div></details>
-<details id="homeHelp"><summary>How it works · Choose courses → Combine goals → Copy into EVE</summary><ol><li><b>Choose courses.</b> Search for a ship or skill, or browse a career or activity.</li><li><b>Combine goals.</b> Add courses to a training plan. Prerequisites are included and shared skill levels count once. Optional mastery stays your choice.</li><li><b>Copy into EVE.</b> Copy the full queue or batches, then use Import from Clipboard in the EVE client.</li></ol><p>For a single course, use Copy title, Copy description, and Copy queue. Choose This course only if you have already completed its prerequisites, or Include prerequisite courses for the full route.</p><p>Plans save in this browser when storage is available. Export a JSON backup before changing devices or clearing browser data. Import opens a separate copy.</p></details>
 <p class="homeFooter"><b>Unofficial community catalog.</b> Independent of CCP Games and EVE University. Training estimates start from zero; your trained skills, attributes, and implants affect the time in game. Check your fit and current fleet doctrine before committing skill points.</p>
 </div>
 <div id="planner" hidden>
@@ -175,6 +171,7 @@ body[data-view="home"] header,body[data-view="plans"] header{grid-template-colum
 <p>Plans stay in this browser. Export each plan before moving the file, changing devices or clearing browser data. Import opens a separate copy.</p>
 </div><div id="catalogView" hidden>
 <nav id="tabs" aria-label="Browse by career or collection"></nav>
+<section id="catalogActivities" aria-labelledby="activityChoicesTitle"><h3 id="activityChoicesTitle" tabindex="-1">Activity paths</h3><p>Follow a sequence of courses for a specific activity.</p><div id="activityLinks" role="group" aria-label="Choose an activity path"></div></section>
 <div class="bar" id="help"><select id="area" aria-label="Filter by subject"></select><select id="paths" aria-label="Training paths"></select></div>
 <section class="quick" aria-labelledby="guide">
 <h3 id="guide">How to Use This Catalog</h3>
@@ -457,6 +454,9 @@ function buildRoute(){
 function refreshActivity(){
  let item=active(),panel=$('activityPanel')
  panel.hidden=!item
+ for(const b of $('activityLinks').children){
+  const on=b.value===$('paths').value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)
+ }
  if(!item)return
  let steps=paths[$('paths').value].map(get)
  let lines=[],levels=new Map()
@@ -510,8 +510,8 @@ function fromHash(){
  if(!hash||hash==='home'){showView('home');return}
  if(hash==='plans'){showView('plans');return}
  if(hash==='activities'){
-  showView('home');$('homeActivities').open=true
-  $('homeActivities').scrollIntoView({block:'center'});$('homeActivities').querySelector('summary').focus({preventScroll:true});return
+  render(selected?.id,false)
+  $('catalogActivities').scrollIntoView({block:'start'});$('activityChoicesTitle').focus({preventScroll:true});return
  }
  if(hash==='catalog'){render(selected?.id,false);return}
  const raw=hash.replaceAll('-',' '),x=get(legacy(raw.replace(/^(SOE [0-9]+) Combat$/,'$1')))
@@ -651,14 +651,11 @@ $('homeSearchForm').onsubmit=e=>{
  $('search').value=$('homeSearch').value.trim();render(undefined,false)
  location.hash='catalog';$('search').focus({preventScroll:true});window.scrollTo(0,0)
 }
-for(const [title,key] of [['Combat & missions','Enforcer'],['Fleet combat','Soldier of Fortune'],['Mining & industry','Industrialist'],['Exploration','Explorer'],['Ships','Ships'],['Support','Support']]){
- const b=button('homeCareerLinks',title,()=>{reset('All',undefined,key);window.scrollTo(0,0)});b.className='homeLink'
-}
 for(const name of Object.keys(activities)){
- const b=button('homeActivityLinks',name,()=>{
+ const b=button('activityLinks',name,()=>{
   setArea('All');subject='All';$('search').value='';$('paths').value=name;$('pathPreview').open=false
-  startActivity();window.scrollTo(0,0)
- });b.className='homeLink'
+  startActivity()
+ });b.value=name;b.setAttribute('aria-pressed','false')
 }
 fromHash();window.onhashchange=fromHash;window.onpopstate=fromHash;
 

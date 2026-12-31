@@ -40,7 +40,7 @@ The app is a self-contained `index.html` with embedded CSS, JavaScript and large
 | Training and activities | `chain`, `skillInfo`, `estimate`, `drawQueue`, `paths`, `activities`, `focusQueues` |
 | Optional upgrades | `masteryRoutes`, `masteryResources`, `courseNotices`, `showMastery` |
 | Personal planner | Search for `eve.personalPlans.v1`, then inspect `capture`, `resolve`, `validate`, `save` and `draw` |
-| Home and view navigation (development) | `homeView`, `showView`, `fromHash`, `homePlanSummary`; Home uses the same planner book and existing catalog filters and activities |
+| Home and view navigation (development) | `homeView`, `showView`, `fromHash`, `homePlanSummary`; `catalogActivities` and `activityLinks` provide catalog activity buttons using the existing paths |
 
 The course view offers course-only or full prerequisite queues. The planner always includes prerequisites and checked mastery. It stores the selected route as course ID and variant pairs, a resource focus and mastery levels. Re-adding an identical route can update its mastery choices. Changing priorities changes the order of first occurrence. Removing a goal retains any levels needed by remaining goals.
 
@@ -50,9 +50,9 @@ Since v1.2.1, **Add to Training Plan** opens a destination pop-up when multiple 
 
 Repeatable browser tests now live in `tests/planner.test.cjs`, with Playwright as a development-only dependency. Use the commands in README. The application itself still needs no build, server or packages. Tests create isolated contexts, use disposable plans and mock clipboard writes.
 
-The current development preview adds a Home page. An empty fragment shows Home instead of automatically selecting CORE 101. Existing course and legacy fragments open the catalog directly; `#catalog`, `#plans` and `#activities` open the corresponding views. Home clears the fragment using browser history, and Back, Forward and reload honor it. A catalog view can display a selected course while retaining `#catalog`; choosing a course creates its existing course link.
+The current development preview adds a Home page. An empty fragment shows Home instead of automatically selecting CORE 101. Existing course and legacy fragments open the catalog directly; `#catalog` opens the catalog, `#plans` opens the planner, and `#activities` opens and focuses the catalog's activity choices. Home clears the fragment using browser history, and Back, Forward and reload honor it. A catalog view can display a selected course while retaining `#catalog`; choosing a course creates its existing course link.
 
-Home reuses the existing search, career filters and ten activity paths. Its plan selector uses the same `eve.personalPlans.v1` book; choosing a name updates its goal summary, and Open plan makes that plan active. No character profiles, progress tracking, schema migration or account connection is included. This Home preview is authorized only for development and maintainer review, with no main merge or release authorized. See [Home validation](docs/home-page-validation.md).
+Home keeps search and four entry cards. Career controls and ten activity buttons belong in the catalog, with activities in a clearly separated labeled group below careers. Home has no lower career list, activity accordion or help section. Its plan selector uses the same `eve.personalPlans.v1` book; choosing a name updates its goal summary, and Open plan makes that plan active. No character profiles, progress tracking, schema migration or account connection is included. This Home preview is authorized only for development and maintainer review, with no main merge or release authorized. See [Home validation](docs/home-page-validation.md).
 
 Time estimates assume zero prior training at 1,800 SP/h Omega and 900 SP/h Alpha. Check skill-specific Alpha caps separately from the 5 million SP free training limit. Clipboard queues use one skill and numeric level per line, with optional batches of up to 150 entries.
 
