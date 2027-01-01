@@ -2,7 +2,7 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.3, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.4, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
 ## Start from Home
 
@@ -14,7 +14,7 @@ The site opens a Home page at the base URL. Search for a ship, skill or course; 
 
 The catalog's **All subjects** and **Suggested training paths** dropdowns sit below **How to Use This Catalog**, before the course content. The **Unofficial pilot guide** notice is inside that guide, after the optional mastery explanation.
 
-On development, Soldier of Fortune's unsearched course list follows its subject order: Combat first, then Tackle, EWAR, Logistics and the remaining advanced and faction groups. SOE courses remain available as specialist combat and fleet-support options later in the list. Ship search and selected training paths keep their existing behavior. See the [career review and preview checklist](docs/soldier-of-fortune-review.md); this adjustment awaits review before release.
+Soldier of Fortune's unsearched course list follows its subject order: Combat first, then Tackle, EWAR, Logistics and the remaining advanced and faction groups. SOE courses remain available as specialist combat and fleet-support options later in the list. Ship search and selected training paths keep their existing behavior. This ordering is included in [v1.2.4](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.4). See the [career review and validation checklist](docs/soldier-of-fortune-review.md).
 
 If you have saved plans, select one on Home and choose **Open plan**. Selecting a name alone leaves the active plan unchanged. A first-time pilot can choose **Create your first plan** and then browse courses. Existing saves and JSON backups keep their current formats.
 
@@ -88,4 +88,4 @@ $env:CATALOG_BROWSER = 'msedge'
 npm test
 ```
 
-Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.3 or later, including Home, Doctrine Fits and Use Offline. See [offline-help validation](docs/offline-help-validation.md), [Home and Doctrine Fits validation](docs/home-page-validation.md), and [plan chooser validation](docs/plan-chooser-validation.md) for the relevant release checks.
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.4 or later, including the Soldier of Fortune ordering, Home, Doctrine Fits and Use Offline. See [career ordering validation](docs/soldier-of-fortune-review.md), [offline-help validation](docs/offline-help-validation.md), [Home and Doctrine Fits validation](docs/home-page-validation.md), and [plan chooser validation](docs/plan-chooser-validation.md) for the relevant release checks.

@@ -24,9 +24,9 @@ Doctrine Fits sits beside Skill Catalog and contains only a heading and explanat
 
 Use Offline provides download, extraction, startup, update and JSON plan-transfer instructions from a button beside the feedback controls in all four views. The window supports keyboard navigation, Close and Escape without changing the current URL, queue or saved plans. The maintainer approved tested preview `420f980` for this release.
 
-## Current development
+### [v1.2.4](https://github.com/mcaydru-alt/eve-skill-plans/milestone/13) — Soldier of Fortune Ordering
 
-Review Soldier of Fortune's course ordering before the next milestone. Combat and core fleet roles come first; SOE remains available later as a specialist combat and support choice. Search, training paths, course content and saved plans retain their existing behavior. This development preview has no assigned release version.
+Soldier of Fortune starts with Combat 101 and the Combat courses, followed by Tackle, EWAR, Logistics and the remaining advanced and faction groups. All eight SOE courses remain available later as specialist combat and support choices. Search, training paths, other careers, course content and saved plans retain their existing behavior. The maintainer approved tested preview `c6e6a65` for this release.
 
 ## Next up
 
