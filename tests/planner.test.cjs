@@ -587,6 +587,51 @@ test('catalog career buttons remain above the separate activity group and clear 
   });
 });
 
+test('Soldier of Fortune starts with Combat, keeps specialist SOE roles, and preserves exact ship search and saved plans', async () => {
+  await withPage({ hash: 'catalog', book: twoPlans() }, async page => {
+    await page.locator('#tabs').getByRole('button', { name: 'Soldier of Fortune', exact: true }).click();
+    const ids = await page.locator('#list button').evaluateAll(buttons => buttons.map(b => b.value));
+    const combat = ['Combat 101', 'Combat 102', 'Combat 201', 'Combat 210', 'Combat 301', 'Combat 302', 'Combat 303', 'Combat 310', 'Combat 401', 'Combat 402', 'Combat 403', 'Combat 410', 'Combat 420'];
+    assert.equal(ids.length, 185);
+    assert.deepEqual(ids.slice(0, combat.length), combat);
+    assert.ok(ids.indexOf('Tackle 101') > ids.indexOf('Combat 420'));
+    assert.ok(ids.indexOf('EWAR 101') > ids.indexOf('Tackle 101'));
+    assert.ok(ids.indexOf('Logistics 101') > ids.indexOf('EWAR 101'));
+    assert.ok(ids.indexOf('SOE 101') > ids.indexOf('Logistics 101'));
+    assert.deepEqual(await page.locator('#mobile option').evaluateAll(options => options.map(o => o.value)), ids);
+    assert.match(await page.locator('#code').textContent(), /^Combat 101/);
+    assert.equal(new URL(page.url()).hash, '#Combat-101');
+    await page.setViewportSize({ width: 360, height: 900 });
+    await page.locator('#mobile').selectOption('Combat 201');
+    assert.match(await page.locator('#code').textContent(), /^Combat 201/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.locator('#area').selectOption('Sisters of EVE');
+    assert.equal(await page.locator('#list button').count(), 8);
+    assert.match(await page.locator('#code').textContent(), /^SOE 101 \/ Combat/);
+    await page.locator('#list button[value="SOE 301"]').click();
+    assert.equal(await page.locator('#hull').inputValue(), 'Combat Support');
+    await page.locator('#list button[value="SOE 310"]').click();
+    assert.match(await page.locator('#code').textContent(), /^SOE 310 \/ Expedition Support/);
+    assert.match(await page.locator('#desc').textContent(), /SOE 301 \(Exploration\)/);
+    await page.locator('#area').selectOption('All');
+    await page.locator('#search').fill('Astero');
+    assert.match(await page.locator('#code').textContent(), /^SOE 101 \/ Combat/);
+    await page.locator('#search').fill('Nestor');
+    assert.match(await page.locator('#code').textContent(), /^SOE 302 \/ Combat/);
+    await page.locator('#search').fill('Ishtar');
+    assert.match(await page.locator('#code').textContent(), /^Combat 410/);
+    assert.equal(await page.locator('#hull').inputValue(), 'Gallente Drones');
+    await page.locator('#search').fill('');
+    assert.deepEqual(await page.locator('#list button').evaluateAll(buttons => buttons.map(b => b.value)), ids);
+    await course(page, 'SOE-201-Combat');
+    assert.match(await page.locator('#code').textContent(), /^SOE 201 \/ Combat/);
+    await page.reload();
+    assert.match(await page.locator('#code').textContent(), /^SOE 201 \/ Combat/);
+    assert.deepEqual(await readBook(page), twoPlans());
+  });
+});
+
 test('Home activity entry opens the catalog and all ten activity buttons select their existing paths', async () => {
   await withPage({ hash: '', book: twoPlans() }, async page => {
     await page.getByRole('link', { name: 'Explore activity paths', exact: true }).click();
