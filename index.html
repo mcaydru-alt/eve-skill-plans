@@ -398,6 +398,10 @@ if((subject==='Combat'||subject==='All')&&!route){let found=data.find(x=>x.type=
  const direct=shown.filter(x=>(['Triglavian','EDENCOM','Pirate Capitals','Navy Capitals','T2 Capitals','SoCT','CONCORD','Sisters of EVE'].includes(x.sub)&&x.title.split(' - ')[0].toLowerCase()===term)||(x.type==='tackle'||x.type==='command'||x.type==='blops'||x.type==='tech3'||x.type==='marauder'||x.type==='capital'||x.type==='pirate'||x.type==='navy')&&x.pair.split(' / ')[0].toLowerCase().split(' + ').includes(term));
  if(direct.length&&!shown.some(x=>x.type==='combat'&&x.id===id&&x.pair.split(' / ')[0].toLowerCase()===term)){direct.sort((a,b)=>Number(b.sub==="Sisters of EVE")-Number(a.sub==="Sisters of EVE"));if(!direct.some(x=>x.id===id)&&['CONCORD','SoCT','Sisters of EVE'].includes(direct[0].sub))id=direct[0].id;if(subject==='Black Ops')direct.sort((a,b)=>Number(b.pair.split(' / ')[0].toLowerCase()===term)-Number(a.pair.split(' / ')[0].toLowerCase()===term));shown=direct.concat(shown.filter(x=>!direct.includes(x)));if(!direct.some(x=>x.id===id))id=direct[0].id}
 }
+if(!p&&!term&&section==='Soldier of Fortune'){
+ const order=new Map(groups[section].map((sub,i)=>[sub,i]))
+ shown.sort((a,b)=>(order.get(a.sub)??order.size)-(order.get(b.sub)??order.size))
+}
 txt('list','');txt('mobile','');txt('count',shown.length+' courses');$('card').hidden=!shown.length;$('empty').hidden=!!shown.length;$('mobile').disabled=!shown.length;for(let b of $('tabs').children){let active=!p&&b.value===section;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}
 for(let x of shown){let b=button('list',x.type==='navy'?x.pair.split(' / ')[0]:x.title,()=>choose(x.id));let s=document.createElement('span');s.className='id';s.textContent=x.id+(x.sub==='CORE'&&x.old.endsWith('Day')?'  /  '+x.old:'');b.prepend(s);b.value=x.id;$('mobile').add(new Option(label(x),x.id))}if(shown.length){choose(shown.some(x=>x.id===id)?id:shown[0].id,writeHash);let b=$('list').querySelector('.active');$('list').scrollTop=b.offsetTop-$('list').offsetTop-10}}
 const disciplines=[...new Set(data.map(x=>x.sub))].sort()

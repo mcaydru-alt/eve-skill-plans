@@ -24,6 +24,10 @@ Doctrine Fits sits beside Skill Catalog and contains only a heading and explanat
 
 Use Offline provides download, extraction, startup, update and JSON plan-transfer instructions from a button beside the feedback controls in all four views. The window supports keyboard navigation, Close and Escape without changing the current URL, queue or saved plans. The maintainer approved tested preview `420f980` for this release.
 
+## Current development
+
+Review Soldier of Fortune's course ordering before the next milestone. Combat and core fleet roles come first; SOE remains available later as a specialist combat and support choice. Search, training paths, course content and saved plans retain their existing behavior. This development preview has no assigned release version.
+
 ## Next up
 
 [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next for planning. Settle profile ownership of existing plans and backward-compatible import before implementation. Its scope and release timing remain subject to maintainer decisions.

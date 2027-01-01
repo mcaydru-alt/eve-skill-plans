@@ -14,6 +14,8 @@ The site opens a Home page at the base URL. Search for a ship, skill or course; 
 
 The catalog's **All subjects** and **Suggested training paths** dropdowns sit below **How to Use This Catalog**, before the course content. The **Unofficial pilot guide** notice is inside that guide, after the optional mastery explanation.
 
+On development, Soldier of Fortune's unsearched course list follows its subject order: Combat first, then Tackle, EWAR, Logistics and the remaining advanced and faction groups. SOE courses remain available as specialist combat and fleet-support options later in the list. Ship search and selected training paths keep their existing behavior. See the [career review and preview checklist](docs/soldier-of-fortune-review.md); this adjustment awaits review before release.
+
 If you have saved plans, select one on Home and choose **Open plan**. Selecting a name alone leaves the active plan unchanged. A first-time pilot can choose **Create your first plan** and then browse courses. Existing saves and JSON backups keep their current formats.
 
 Course links such as `#CORE-101` and `#SOE-201-Combat` still open directly. The original legacy links are also preserved. `#catalog`, `#doctrines`, `#plans` and `#activities` open the catalog, Doctrine Fits placeholder, planner and catalog activity choices respectively. Back, Forward and reload follow the URL; selecting Home returns to the base URL. The same navigation works from an offline `index.html`.
