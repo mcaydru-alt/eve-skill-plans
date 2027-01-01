@@ -92,6 +92,16 @@ header #search{justify-self:end;min-width:0;width:min(340px,100%)}
 #planActions{display:flex;align-items:center;flex-wrap:wrap}
 #planActions span{flex:1;min-width:155px}
 #planner button:disabled{opacity:.45;cursor:default}
+#planProgress{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:8px;background:#0a1824}
+#planProgressTitle{margin:0;font-size:16px;color:#eef5f9}
+#planProgress .progressState{font-size:12px;color:var(--muted)}
+#planProgressTrack{height:8px;margin-top:14px;background:#1b2c39;border:1px solid #3c5262;border-radius:4px}
+#planProgress .progressLegend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;color:var(--muted);font-size:13px}
+#planProgress .progressLegend span{display:inline-flex;align-items:center;gap:7px}
+#planProgress .progressLegend i{display:inline-block;width:16px;height:4px;border-radius:2px;background:#eef5f9}
+#planProgress .progressLegend .training{background:#7ccedc}
+#planProgress .progressLegend .remaining{background:#647988}
+#planProgressHelp{margin:10px 0 0;color:var(--muted);font-size:14px}
 #addPlanDialog{width:min(440px,calc(100% - 26px));max-height:calc(100% - 26px);overflow:auto;background:#102332;color:#eef5f9;border:1px solid #355566;border-radius:12px;padding:22px;overflow-wrap:anywhere}
 #addPlanDialog::backdrop{background:#030b12b3}
 #addPlanDialog h2{font-size:23px;margin:0 0 10px}
@@ -205,6 +215,12 @@ body[data-view="home"] header,body[data-view="plans"] header,body[data-view="doc
 <div><div class="bar"><h3>Combined skill queue</h3><button class="copy" id="planCopy">Copy queue</button></div>
 <div id="planTotals"></div><p>Estimates start from zero at 1,800 SP/h for Omega and 900 SP/h for Alpha. Already trained skills reduce your time in EVE.</p>
 <p id="planBatchTip">Use Import from Clipboard in EVE. Copy batches in order as space opens up.</p><div class="line" id="planBatches"></div><pre id="planQueue"></pre></div></div>
+<div id="planProgress" role="note" aria-labelledby="planProgressTitle">
+<div class="bar"><h3 id="planProgressTitle">Training progress</h3><span class="progressState">Awaiting EVE integration</span></div>
+<div id="planProgressTrack" aria-hidden="true"></div>
+<div class="progressLegend"><span><i aria-hidden="true"></i>Completed</span><span><i class="training" aria-hidden="true"></i>In training</span><span><i class="remaining" aria-hidden="true"></i>Remaining</span></div>
+<p id="planProgressHelp">Progress will appear here when EVE character integration is available.</p>
+</div>
 </div><div id="catalogView" hidden>
 <nav id="tabs" aria-label="Browse by career or collection"></nav>
 <details id="catalogActivities" aria-labelledby="activityChoicesTitle" open><summary id="activityChoicesTitle"><span>Activity paths</span><span id="activityChoicesHint" class="activityIntro">Follow a sequence of courses for a specific activity.</span></summary><div id="activityLinks" role="group" aria-label="Choose an activity path"></div></details>

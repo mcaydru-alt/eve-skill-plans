@@ -2,6 +2,10 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
+## Unreleased
+
+- Added a Training progress placeholder at the bottom of My Training Plans, including empty plans. An unfilled bar and Completed, In training and Remaining legend reserve space for future EVE character integration. The placeholder shows no percentage, training status or progress controls; saved plans, queues and JSON backups are unchanged.
+
 ## [v1.2.4](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.4) — 31 December 2026
 
 - Ordered Soldier of Fortune's unsearched course list by its existing subject sequence, starting with Combat, Tackle, EWAR and Logistics. Retained all eight SOE courses as specialist combat and fleet-support choices later in the list. Search results, training-path order, course content and saved plans are unchanged.

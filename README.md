@@ -41,6 +41,8 @@ Training times are estimates. Your existing skills, clone state, attributes and 
 4. Check the combined SP, time and clone requirements. Estimates start from zero at 1,800 SP per hour for Omega and 900 for Alpha. The planner does not read your character's skills.
 5. Select **Copy queue** or copy numbered batches of up to 150 levels in order. In EVE, use **Import from Clipboard** and check the result before training.
 
+The development build adds a **Training progress** placeholder at the bottom of My Training Plans, with Completed, In training and Remaining indicators. It displays **Awaiting EVE integration** and an unfilled bar until character progress data becomes available. It is visible for empty and populated plans. See the [placeholder preview and validation](docs/plan-progress-placeholder-validation.md); this addition awaits review before release.
+
 ### Save or move a plan
 
 Use **New plan** to keep separate goals for different characters or roles. The active plan saves automatically in this browser when local storage is available. **Export plan** saves a JSON backup. **Import plan** opens a separate copy. Export each plan before clearing browser data, switching devices or moving an offline copy.
