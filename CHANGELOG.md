@@ -2,7 +2,7 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
-## Unreleased
+## [v1.2.5](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.5) — 31 December 2026
 
 - Added a Training progress placeholder at the bottom of My Training Plans, including empty plans. An unfilled bar and Completed, In training and Remaining legend reserve space for future EVE character integration. The placeholder shows no percentage, training status or progress controls; saved plans, queues and JSON backups are unchanged.
 

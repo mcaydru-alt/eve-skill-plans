@@ -28,9 +28,9 @@ Use Offline provides download, extraction, startup, update and JSON plan-transfe
 
 Soldier of Fortune starts with Combat 101 and the Combat courses, followed by Tackle, EWAR, Logistics and the remaining advanced and faction groups. All eight SOE courses remain available later as specialist combat and support choices. Search, training paths, other careers, course content and saved plans retain their existing behavior. The maintainer approved tested preview `c6e6a65` for this release.
 
-## Current development
+### [v1.2.5](https://github.com/mcaydru-alt/eve-skill-plans/milestone/14) — Training Progress Placeholder
 
-Review the Training progress placeholder at the bottom of My Training Plans. It shows an unfilled bar and a Completed, In training and Remaining legend, with progress awaiting EVE character integration. The maintainer selected this placeholder approach during v1.3.0 planning. Manual tracking, profile implementation and integration timing remain separate scope decisions. This development preview has no assigned release version.
+My Training Plans ends with an unfilled Training progress bar and a Completed, In training and Remaining legend, including for empty plans. It is labelled Awaiting EVE integration. The maintainer approved tested preview `f29e6e3` for this release. Manual tracking, profile implementation and integration timing remain separate scope decisions; saved plans, queues and JSON formats are unchanged.
 
 ## Next up
 

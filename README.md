@@ -2,7 +2,7 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.4, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.5, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
 
 ## Start from Home
 
@@ -41,7 +41,7 @@ Training times are estimates. Your existing skills, clone state, attributes and 
 4. Check the combined SP, time and clone requirements. Estimates start from zero at 1,800 SP per hour for Omega and 900 for Alpha. The planner does not read your character's skills.
 5. Select **Copy queue** or copy numbered batches of up to 150 levels in order. In EVE, use **Import from Clipboard** and check the result before training.
 
-The development build adds a **Training progress** placeholder at the bottom of My Training Plans, with Completed, In training and Remaining indicators. It displays **Awaiting EVE integration** and an unfilled bar until character progress data becomes available. It is visible for empty and populated plans. See the [placeholder preview and validation](docs/plan-progress-placeholder-validation.md); this addition awaits review before release.
+A **Training progress** placeholder at the bottom of My Training Plans shows Completed, In training and Remaining indicators. It displays **Awaiting EVE integration** and an unfilled bar until character progress data becomes available. It is visible for empty and populated plans and is included in [v1.2.5](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.5). See the [placeholder validation](docs/plan-progress-placeholder-validation.md).
 
 ### Save or move a plan
 
