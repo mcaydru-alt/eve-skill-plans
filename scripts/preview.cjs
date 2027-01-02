@@ -32,5 +32,5 @@ if (require.main === module) {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Invalid PORT');
   const server = createPreviewServer();
   server.on('error', () => { console.error('Preview could not start. Is its port already in use?'); process.exitCode = 1; });
-  server.listen(port, '127.0.0.1', () => console.log(`Preview: http://localhost:${port}/eve-prototype.html`));
+  server.listen(port, '127.0.0.1', () => console.log(`Preview: http://localhost:${port}/index.html#plans`));
 }
