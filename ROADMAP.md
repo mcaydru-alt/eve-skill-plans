@@ -34,15 +34,15 @@ My Training Plans ends with an unfilled Training progress bar and a Completed, I
 
 ## Next up
 
-[v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next. The maintainer authorized a **read-only EVE integration prototype on development**, ahead of the original v2.0.0 proposal. It proves optional PKCE sign-in, verified character identity and skill/queue reads on a separate page. Existing plans remain unchanged; no migration, manual tracker, plan progress calculation, merge or release is authorized yet. See [prototype setup and limits](docs/eve-integration-prototype.md).
+[v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is in development. After reporting that the read-only sign-in checks passed with a real character, the maintainer authorized **character assignment and calculated plan progress on development**, preserving existing plans and explicitly prohibiting a main merge. The planner now assigns verified characters explicitly, compares its goals against one shared in-memory skill/queue snapshot and offers a separate remaining queue. See [usage, saving and recovery](docs/character-progress.md).
 
-Use this prototype to decide integration timing before building profiles. Plan for old plans to remain unassigned until a pilot chooses an owner; preserve existing exports and recovery data in any later migration. Final v1.3.0 scope and release timing remain maintainer decisions.
+Existing plans are copied into a new versioned save and remain unassigned; the original save stays intact for recovery. Legacy exports remain compatible. Character names and assignments save locally, while skills and tokens clear on disconnect/reload. Final v1.3.0 scope, production hosting and release timing remain maintainer decisions. No manual tracker, merge or release is authorized.
 
 ## Planned releases
 
 | Version | Focus | What pilots will be able to do |
 | --- | --- | --- |
-| [v1.3.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) | Character Profiles and Progress Tracking | Proposed: organize plans by character and use EVE skill snapshots for progress. Read-only connection prototype in development; profile migration and progress still require scope approval. |
+| [v1.3.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) | Character Profiles and Progress Tracking | In development: explicit character assignments, SP-weighted snapshot progress, remaining queues and protected migration of existing plans. Awaiting review; no main merge or release approved. |
 | [v1.4.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/3) | Career Paths and Recommendations | Choose goals, clone state and preferences, then follow suggested milestones with explanations. |
 | [v1.5.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/4) | Ship and Doctrine Readiness | Compare skills against hulls and imported fits. Distinguish module skills from supporting skills and fitting simulation. Include only approved public doctrines with sources and review dates. |
 | [v1.6.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/5) | Training Optimization | Compare attributes, implants and remaps, estimate completion dates and identify required skillbooks. |

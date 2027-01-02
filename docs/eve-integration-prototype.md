@@ -2,6 +2,8 @@
 
 Development preview only. The maintainer authorized this prototype on `development`, with no merge into `main` and no release yet. The public release remains v1.2.5.
 
+The maintainer subsequently reported that all live prototype checks passed and approved character assignment and progress on development. This document continues to describe the standalone page. For the current integrated planner and its new callback, use [Character assignments and training progress](character-progress.md).
+
 ## What you can review
 
 From **My Training Plans**, follow **Try the read-only EVE connection prototype** beneath the Training progress placeholder. You can also open `eve-prototype.html` directly through the included local server.

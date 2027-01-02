@@ -2,6 +2,8 @@
 
 Development-only prototype following v1.2.5. No merge or release is authorized. Review [setup and privacy](eve-integration-prototype.md) before connecting a real character.
 
+The maintainer has now reported that all real-character checks below passed. This records the earlier standalone prototype validation; the subsequent integrated planner, protected migration and progress checks are documented in [Character progress validation](character-progress-validation.md).
+
 ## Automated checks
 
 The final development build has **31 planner regression tests and 26 prototype tests**. All planner regressions passed in installed Edge and Chrome. The final rebuilt prototype's 26 tests also passed in both browsers. Tests use isolated contexts, disposable plans, synthetic JWTs and intercepted EVE requests; they do not use a real character or existing browser profile.

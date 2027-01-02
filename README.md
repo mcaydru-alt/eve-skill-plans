@@ -75,7 +75,9 @@ This is an unofficial community project, independent of CCP Games and EVE Univer
 
 ## Development checks
 
-Development now includes an optional **read-only EVE connection prototype**, linked beneath Training progress in My Training Plans. It reads one character's skills and queue on a separate page while leaving existing plans, exports and the progress placeholder unchanged. This preview needs an EVE developer application with a public Client ID; no client secret is used. Run `node scripts/preview.cjs` and open `http://localhost:8765/eve-prototype.html`. See [setup, privacy and prototype limits](docs/eve-integration-prototype.md). This is not part of the public v1.2.5 release and has not been approved for main.
+The maintainer has now approved character assignment and calculated progress **on development only**, after passing the real-character sign-in checklist. My Training Plans offers a character selector, SP-weighted Trained / In EVE queue / Not queued progress and a separate remaining queue. Existing plans migrate to a new local book, start unassigned and retain the untouched original save for recovery. Legacy `eve-plan-1` backups and full copy queues remain compatible. Character names/assignments save locally; skill snapshots and tokens clear on disconnect or reload. See [usage, callback change and recovery](docs/character-progress.md) and [validation](docs/character-progress-validation.md). No main merge or release is approved.
+
+The earlier **read-only EVE connection prototype** remains available at `http://localhost:8765/eve-prototype.html`, with its original callback and setup. It reads one character's skills and queue on a separate page and does not access saved plans. For assigned-plan progress, use `http://localhost:8765/index.html#plans` and register the `index.html` callback instead. Both reuse the same public Client ID and need no client secret. See [earlier prototype setup](docs/eve-integration-prototype.md).
 
 The catalog still runs directly from `index.html`. Browser tests use Node.js 20 or newer and Playwright:
 

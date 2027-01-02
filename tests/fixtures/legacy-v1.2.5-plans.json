@@ -1,0 +1,167 @@
+{
+  "sourceCommit": "4aa008f9991f092f475ec4a22a34742cda35d6fa",
+  "book": {
+    "index": 2,
+    "plans": [
+      {
+        "name": "Legacy mixed goals",
+        "goals": [
+          {
+            "route": [
+              [
+                "SOE 201",
+                "Exploration"
+              ]
+            ],
+            "focus": "",
+            "mastery": [
+              "Amarr Cruiser 5"
+            ]
+          },
+          {
+            "route": [
+              [
+                "SOE 101",
+                "Combat"
+              ],
+              [
+                "SOE 201",
+                "Combat"
+              ]
+            ],
+            "focus": "",
+            "mastery": []
+          },
+          {
+            "route": [
+              [
+                "Mining 101",
+                ""
+              ],
+              [
+                "Mining 201",
+                ""
+              ],
+              [
+                "Mining 302",
+                ""
+              ]
+            ],
+            "focus": "Mercoxit",
+            "mastery": [
+              "Mercoxit Ore Processing 5"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Legacy empty",
+        "goals": []
+      },
+      {
+        "name": "Legacy priorities",
+        "goals": [
+          {
+            "route": [
+              [
+                "CORE 101",
+                ""
+              ],
+              [
+                "CORE 102",
+                ""
+              ]
+            ],
+            "focus": "",
+            "mastery": []
+          }
+        ]
+      }
+    ]
+  },
+  "exports": [
+    {
+      "format": "eve-plan-1",
+      "plan": {
+        "name": "Legacy mixed goals",
+        "goals": [
+          {
+            "route": [
+              [
+                "SOE 201",
+                "Exploration"
+              ]
+            ],
+            "focus": "",
+            "mastery": [
+              "Amarr Cruiser 5"
+            ]
+          },
+          {
+            "route": [
+              [
+                "SOE 101",
+                "Combat"
+              ],
+              [
+                "SOE 201",
+                "Combat"
+              ]
+            ],
+            "focus": "",
+            "mastery": []
+          },
+          {
+            "route": [
+              [
+                "Mining 101",
+                ""
+              ],
+              [
+                "Mining 201",
+                ""
+              ],
+              [
+                "Mining 302",
+                ""
+              ]
+            ],
+            "focus": "Mercoxit",
+            "mastery": [
+              "Mercoxit Ore Processing 5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "format": "eve-plan-1",
+      "plan": {
+        "name": "Legacy empty",
+        "goals": []
+      }
+    },
+    {
+      "format": "eve-plan-1",
+      "plan": {
+        "name": "Legacy priorities",
+        "goals": [
+          {
+            "route": [
+              [
+                "CORE 101",
+                ""
+              ],
+              [
+                "CORE 102",
+                ""
+              ]
+            ],
+            "focus": "",
+            "mastery": []
+          }
+        ]
+      }
+    }
+  ]
+}

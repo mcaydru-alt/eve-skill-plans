@@ -4,6 +4,8 @@
 
 ## Unreleased — development prototype
 
+- Connected saved plans to optional EVE character assignments and SP-weighted training progress. Added explicit per-plan ownership, remaining-queue copy/batches, snapshot refresh and safe character forgetting. Existing plans migrate into a separate versioned book and start unassigned; the original save remains untouched for recovery. Plan backups retain `eve-plan-1` and imports remain unassigned copies. Skill snapshots and tokens remain in memory. The integrated callback is now `index.html`; see [setup and recovery](docs/character-progress.md). Development only; no main merge or release authorized.
+
 - Added an optional read-only EVE SSO/ESI prototype, linked from My Training Plans. A separate page verifies one character, reads skills and queue, and displays snapshot timing and trained versus active levels. Includes public Client ID setup, PKCE sign-in, session expiry, refresh and disconnect. Tokens and character snapshots stay in memory; existing plan storage, JSON backups, copied queues and the progress placeholder are unchanged. No merge to main or release is authorized. See [setup and limits](docs/eve-integration-prototype.md).
 
 ## [v1.2.5](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.5) — 31 December 2026

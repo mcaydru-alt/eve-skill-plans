@@ -2,16 +2,22 @@ import * as oauth from 'oauth4webapi';
 import { createRemoteJWKSet, jwtVerify, customFetch as joseFetch } from 'jose';
 import catalog from './catalog-skills.json';
 import buttonImage from './eve-sso-login.png';
+import { installPlannerTracking } from './planner-tracking.js';
 import { SCOPES, COMPATIBILITY_DATE, PENDING_KEY, CONFIG_KEY, validateSnapshot, queueStatus, validPending } from './eve-data.mjs';
 
 const ISSUER = 'https://login.eveonline.com';
 const AS = Object.freeze({ issuer: ISSUER, authorization_endpoint: ISSUER + '/v2/oauth/authorize', token_endpoint: ISSUER + '/v2/oauth/token' });
 const $ = id => document.getElementById(id);
-const callback = location.origin + location.pathname;
+const plannerMode = !!window.catalogPlanner;
+const callback = plannerMode ? new URL('index.html', location.href).href.split(/[?#]/)[0] : location.origin + location.pathname;
 // Consume sensitive URL parameters before the first await or outgoing request.
 const responseParams = new URLSearchParams(location.search);
-const isCallback = ['code', 'state', 'error', 'access_token'].some(k => responseParams.has(k)) || !!location.hash;
-if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+const isCallback = ['code', 'state', 'error', 'access_token'].some(k => responseParams.has(k)) || /(?:^|[&#])access_token=/.test(location.hash);
+if (isCallback) {
+  history.replaceState(null, '', location.pathname + (plannerMode ? '#plans' : ''));
+  if (plannerMode) window.dispatchEvent(new Event('hashchange'));
+}
+const tracking = plannerMode ? installPlannerTracking(window.catalogPlanner) : null;
 
 let connection = null, snapshot = null, generation = 0, controller = null, expiryTimer = null, retryAt = 0, busy = false;
 const names = new Map(Object.entries(catalog.skills).map(([name, id]) => [id, name]));
@@ -31,6 +37,7 @@ function clearSnapshot() {
   snapshot = null; $('character').hidden = true;
   $('skillRows').replaceChildren(); $('queueRows').replaceChildren(); $('skillSearch').value = '';
   for (const id of ['characterName', 'characterId', 'totalSP', 'unallocatedSP', 'fetched', 'expires', 'mapSummary', 'skillCount', 'queueCount']) $(id).textContent = '';
+  tracking?.clear();
 }
 function stop() {
   generation++; controller?.abort(); controller = null; clearTimeout(expiryTimer);
@@ -81,6 +88,7 @@ function draw() {
   $('queueRows').replaceChildren(rows); $('emptyQueue').hidden = !!snapshot.queue.length;
   $('queueCount').textContent = snapshot.queue.length + ' queued levels';
   $('character').hidden = false; drawSkills();
+  tracking?.snapshot({ id: connection.id, name: connection.name }, snapshot);
 }
 class EsiFailure extends Error {
   constructor(status, wait) { super('ESI request failed'); this.status = status; this.wait = wait; }
@@ -193,7 +201,7 @@ async function finishSignIn() {
 }
 
 $('ssoImage').src = buttonImage;
-$('callbackUri').textContent = secure ? callback : 'http://localhost:8765/eve-prototype.html';
+$('callbackUri').textContent = secure ? callback : 'http://localhost:8765/' + (plannerMode ? 'index.html' : 'eve-prototype.html');
 $('connect').addEventListener('click', connect);
 $('disconnect').addEventListener('click', () => { stop(); setStatus('Disconnected. The character snapshot and local access token have been cleared. Your saved plans are unchanged.'); });
 $('skillSearch').addEventListener('input', drawSkills);
@@ -211,6 +219,6 @@ try { $('clientId').value = localStorage.getItem(CONFIG_KEY) || ''; }
 catch { $('storageWarning').hidden = false; }
 controls();
 if (!secure) {
-  cleanPending(); setStatus('To use EVE sign-in, run node scripts/preview.cjs and open http://localhost:8765/eve-prototype.html. The catalog and saved plans still work offline.', true);
-} else if (isCallback) finishSignIn();
+  cleanPending(); setStatus('To use EVE sign-in, run node scripts/preview.cjs and open http://localhost:8765/' + (plannerMode ? 'index.html#plans' : 'eve-prototype.html') + '. The catalog and saved plans still work offline.', true);
+} else if (isCallback) { if (plannerMode) $('eveConnection').open = true; finishSignIn(); }
 else { cleanPending(); setStatus('Not connected. Set up your developer application below, then sign in with EVE.'); }

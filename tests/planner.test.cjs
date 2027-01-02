@@ -57,7 +57,10 @@ async function withPage(options, fn) {
   }
 }
 
-const readBook = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey);
+const readBook = page => page.evaluate(key => {
+  const saved = JSON.parse(localStorage.getItem('eve.personalPlans.v2') || localStorage.getItem(key));
+  return saved && { index: saved.index, plans: saved.plans.map(({ name, goals }) => ({ name, goals })) };
+}, storageKey);
 async function course(page, hash) {
   await page.evaluate(hash => { location.hash = hash; }, hash);
   await page.waitForFunction(hash => document.querySelector('#code').textContent.startsWith(hash.replace(/-/g, ' ')), hash.replace(/-Combat$/, ''));

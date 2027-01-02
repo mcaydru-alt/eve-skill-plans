@@ -9,7 +9,9 @@ const files = new Map([
   ['/prototype/eve-auth.bundle.js', ['prototype/eve-auth.bundle.js', 'text/javascript']],
   ['/prototype/eve-auth.bundle.js.LEGAL.txt', ['prototype/eve-auth.bundle.js.LEGAL.txt', 'text/plain']],
   ['/prototype/THIRD_PARTY_NOTICES.md', ['prototype/THIRD_PARTY_NOTICES.md', 'text/plain']],
-  ['/docs/eve-integration-prototype.md', ['docs/eve-integration-prototype.md', 'text/plain']]
+  ['/docs/eve-integration-prototype.md', ['docs/eve-integration-prototype.md', 'text/plain']],
+  ['/docs/character-progress.md', ['docs/character-progress.md', 'text/plain']],
+  ['/docs/character-progress-validation.md', ['docs/character-progress-validation.md', 'text/plain']]
 ]);
 function createPreviewServer() {
   return createServer(async (req, res) => {
