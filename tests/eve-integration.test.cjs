@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const { createPreviewServer } = require('../scripts/preview.cjs');
 const { catalogSkills } = require('../scripts/update-skill-map.cjs');
 const catalog = require('../prototype/catalog-skills.json');
+const siteConfig = require('../prototype/site-config.json');
 const root = path.resolve(__dirname, '..');
 const planKey = 'eve.personalPlans.v1', clientKey = 'eve.esi.prototype.client.v1', pendingKey = 'eve.esi.prototype.oauth.v1';
 const clientId = 'prototype-public-client';
@@ -34,6 +35,8 @@ after(async () => { await browser?.close(); if (server) await new Promise(resolv
 
 async function withPrototype(options, fn) {
   const legacyRaw = options.legacyRaw || savedBook;
+  const appBase = options.published ? siteConfig.origin + siteConfig.path.replace(/\/$/, '') : base;
+  const loginClient = options.published ? siteConfig.clientId : clientId;
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage(); page.setDefaultTimeout(7000);
   const errors = [], requests = [], checks = [];
@@ -62,21 +65,28 @@ async function withPrototype(options, fn) {
     requests.push({ origin: url.origin, path: url.pathname, method: req.method(), bearer: !!req.headers().authorization });
     const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Content-Type': 'application/json' };
     const json = (body, status = 200, extra = {}) => route.fulfill({ status, headers: { ...headers, ...extra }, body: JSON.stringify(body) });
+    if (options.published && url.origin === siteConfig.origin && url.pathname === siteConfig.path + 'index.html') {
+      return route.fulfill({ status: 200, contentType: 'text/html', body: await readFile(path.join(root, 'index.html'), 'utf8') });
+    }
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { ...headers, 'Access-Control-Allow-Methods': 'GET, POST' } });
     if (url.origin === issuer && url.pathname === '/v2/oauth/authorize') {
       authParams = url.searchParams;
       checks.push(() => {
-        assert.equal(authParams.get('client_id'), clientId);
+        assert.equal(authParams.get('client_id'), loginClient);
         assert.equal(authParams.get('response_type'), 'code');
-        assert.equal(authParams.get('redirect_uri'), base + callbackPath);
+        assert.equal(authParams.get('redirect_uri'), appBase + callbackPath);
         assert.deepEqual(authParams.get('scope').split(' '), scopes);
         assert.equal(authParams.get('code_challenge_method'), 'S256');
         assert.match(authParams.get('code_challenge'), /^[\w-]{43}$/);
       });
-      const callback = new URL(base + callbackPath);
+      const callback = new URL(appBase + callbackPath);
       callback.searchParams.set('state', state.wrongState ? 'wrong-state' : authParams.get('state'));
       if (state.cancel) callback.searchParams.set('error', 'access_denied');
       else callback.searchParams.set('code', 'synthetic-one-time-code');
+      // A fresh navigation keeps the public callback inside the fixture router.
+      // Redirect-chain continuations can bypass Playwright routing and hit the old live release.
+      if (options.published) return route.fulfill({ status: 200, contentType: 'text/html',
+        body: '<!doctype html><script>location.replace(' + JSON.stringify(callback.href) + ')</script>' });
       return route.fulfill({ status: 302, headers: { Location: callback.href } });
     }
     if (url.origin === issuer && url.pathname === '/v2/oauth/token') {
@@ -85,15 +95,15 @@ async function withPrototype(options, fn) {
       const expectedChallenge = authParams.get('code_challenge');
       checks.push(() => {
         assert.equal(req.method(), 'POST'); assert.equal(req.headers().authorization, undefined);
-        assert.equal(body.get('client_secret'), null); assert.equal(body.get('client_id'), clientId);
+        assert.equal(body.get('client_secret'), null); assert.equal(body.get('client_id'), loginClient);
         assert.equal(body.get('grant_type'), 'authorization_code');
-        assert.equal(body.get('redirect_uri'), base + callbackPath);
+        assert.equal(body.get('redirect_uri'), appBase + callbackPath);
         assert.equal(Buffer.from(challenge).toString('base64url'), expectedChallenge);
       });
       if (state.tokenFailure) return json({ error: 'invalid_grant', error_description: 'Do not render this private provider text' }, 400);
       const now = Math.floor(Date.now() / 1000);
       accessToken = await new jose.SignJWT({ sub: 'CHARACTER:EVE:' + (state.characterId || 90000001), name: state.name || 'Prototype Pilot',
-        scp: state.scopes || scopes, iss: state.issuer || issuer, aud: state.audience || [clientId, 'EVE Online'],
+        scp: state.scopes || scopes, iss: state.issuer || issuer, aud: state.audience || [loginClient, 'EVE Online'],
         iat: now, exp: state.expired ? now - 30 : now + 1200 })
         .setProtectedHeader({ alg: state.ec ? 'ES256' : 'RS256', kid: state.ec ? 'prototype-ec-test' : 'prototype-test' })
         .sign(state.ec ? ecKey : state.badSignature ? otherKey : privateKey);
@@ -128,7 +138,7 @@ async function withPrototype(options, fn) {
     errors.push('Unexpected external request: ' + url.origin + url.pathname); return route.abort();
   });
   try {
-    await page.goto(base + callbackPath + (options.planner ? '#plans' : ''));
+    await page.goto(appBase + callbackPath + (options.planner ? '#plans' : ''));
     if (options.planner) await page.locator('#eveConnection>summary').click();
     await page.waitForFunction(() => !document.querySelector('#connect').disabled);
     await fn(page, state, requests, async () => {
@@ -141,13 +151,19 @@ async function withPrototype(options, fn) {
       if (accessToken) assert.ok(!data.storage.includes(accessToken) && !data.body.includes(accessToken) && !data.url.includes(accessToken));
     });
     checks.forEach(check => check()); assert.deepEqual(errors, []);
+  } catch (error) {
+    if (options.published) throw new Error('Public fixture flow failed: ' + JSON.stringify({ errors, requests,
+      currentPath: new URL(page.url()).pathname,
+      status: await page.locator('#status').textContent({ timeout: 500 }).catch(() => 'No app status') }), { cause: error });
+    throw error;
   } finally { await context.close(); }
 }
 async function connect(page) {
   const planner = !!await page.locator('#eveConnection').count();
+  const callbackUrl = new URL(planner ? 'index.html#plans' : 'eve-prototype.html', page.url()).href;
   if (planner && !await page.locator('#eveConnection').evaluate(e => e.open)) await page.locator('#eveConnection>summary').click();
   await page.locator('#connect').click();
-  await page.waitForURL(base + (planner ? '/index.html#plans' : '/eve-prototype.html'));
+  await page.waitForURL(callbackUrl);
   await page.waitForFunction(() => !document.querySelector('#status').textContent.includes('Validating'));
 }
 async function loaded(page) { await page.locator('#character').waitFor({ state: 'visible' }); }
@@ -254,6 +270,7 @@ test('returning to the planner preserves selected plan, course goals and legacy 
   await withPrototype({}, async (page, state, requests, preserved) => {
     await connect(page); await loaded(page); await preserved();
     await page.locator('a[href="index.html#plans"]').click();
+    await page.waitForFunction(() => document.querySelector('#plans')?.options.length === 2);
     assert.equal(await page.locator('#plans').inputValue(), '1');
     assert.deepEqual(await page.locator('#plans option').allTextContents(), ['Fleet', 'Industry']);
     await page.locator('#plans').selectOption('0');
@@ -346,6 +363,19 @@ test('legacy migration preserves every goal and selected plan, retaining the ori
     assert.equal(await page.locator('#planProgressTrack').getAttribute('role'), null);
     const ids = book.plans.map(p => p.id); await page.reload();
     assert.deepEqual((await readV2(page)).plans.map(p => p.id), ids); await preserved();
+  });
+});
+test('published planner uses the site Client ID and callback without developer setup for pilots', async () => {
+  assert.match(siteConfig.clientId, /^[a-zA-Z0-9_-]{8,128}$/, 'A public Client ID must be configured before release');
+  await withPrototype({ planner: true, published: true }, async (page, state, requests, preserved) => {
+    assert.equal(await page.locator('#clientSetup').isVisible(), false);
+    assert.equal(await page.locator('#developerSetup').isVisible(), false);
+    assert.equal(await page.locator('#clientId').inputValue(), siteConfig.clientId);
+    assert.equal(await page.locator('#callbackUri').textContent(), 'https://mcaydru-alt.github.io/eve-skill-plans/index.html');
+    assert.match(await page.locator('#status').textContent(), /Sign in with EVE/);
+    await connect(page); await loaded(page);
+    await selectPlan(page, 0); await assign(page); await preserved();
+    assert.match(await page.locator('#planProgressState').textContent(), /% trained/);
   });
 });
 test('real v1.2.5 exports migrate with SOE roles, Mining focus, mastery and active selection intact', async () => {

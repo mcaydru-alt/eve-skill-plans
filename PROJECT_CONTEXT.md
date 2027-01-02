@@ -1,6 +1,6 @@
 # EVE Online Skill Plan Catalog — project handoff
 
-Last reviewed for v1.2.5 and the subsequent development-only character assignment/progress work. This records the decisions behind the project. Consult Git history and GitHub for later changes.
+Last reviewed 2 January 2027 for the approved v1.3.0 release. This records the decisions behind the project. Consult Git history and GitHub for later changes.
 
 [Live catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [Repository](https://github.com/mcaydru-alt/eve-skill-plans) · [Releases](https://github.com/mcaydru-alt/eve-skill-plans/releases) · [Milestones](https://github.com/mcaydru-alt/eve-skill-plans/milestones)
 
@@ -22,8 +22,15 @@ The audience includes brand-new pilots. Avoid assumptions based on the maintaine
 | [v1.2.3](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.3) | Added the Use Offline button and download, startup, update and plan-transfer guide beside the feedback controls. The maintainer explicitly approved tested preview `420f980` for release through [milestone #12](https://github.com/mcaydru-alt/eve-skill-plans/milestone/12). Course data, queues, saved-plan and export formats are unchanged. |
 | [v1.2.4](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.4) | Ordered Soldier of Fortune's unsearched list with Combat first, followed by core fleet roles and other advanced and faction groups. All eight SOE courses remain available. The maintainer explicitly approved tested preview `c6e6a65` for release through [milestone #13](https://github.com/mcaydru-alt/eve-skill-plans/milestone/13). Course data, search, paths, queues and saved-plan formats are unchanged. |
 | [v1.2.5](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.5) | Added a static Training progress footer in My Training Plans, labelled Awaiting EVE integration. The maintainer explicitly approved tested preview `f29e6e3` for release through [milestone #14](https://github.com/mcaydru-alt/eve-skill-plans/milestone/14). No progress tracking, JavaScript, storage or export changes are included. |
+| [v1.3.0](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.3.0) | Optional read-only EVE sign-in, explicit character assignments, SP-weighted progress, remaining queues and protected v1-to-v2 save migration. The maintainer approved build `d6aded7` for main and release through milestone #2 after passing all real-character checks. Legacy plan exports remain compatible. |
 
 At the v1.2.0 handoff, development commit `4ef15ad` and the v1.2.0 merge had the same files. The catalog still has **292 courses, 854 training options and 10 activity paths** in v1.2.1. The published **7,388 mastery recommendations** count is the sum of rows in `masteryRoutes`. The four focused Mining 302 resource options have another ten rows in `masteryResources`, counted separately. These are regression baselines, not permanent quotas.
+
+## v1.3.0 release approval
+
+The maintainer reported all integrated assignment/progress checks passed and explicitly approved tested build `d6aded7` for main and release as v1.3.0 on 2 January 2027. This supersedes the earlier development-only restrictions for this release. [PR #13](https://github.com/mcaydru-alt/eve-skill-plans/pull/13) is linked to [milestone #2](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). No additional release approval is needed.
+
+The maintainer supplied the public Client ID and registered `https://mcaydru-alt.github.io/eve-skill-plans/index.html`. A fresh unauthenticated PKCE request accepted the callback and redirected to EVE login. `prototype/site-config.json` contains only the public ID and allowed site origin/path; the shared planner hides developer setup, while localhost retains its override. No client secret is present. Check GitHub for the final merge, tag and deployment state when resuming. Later milestones remain proposals.
 
 ## Why the curriculum works this way
 
@@ -49,7 +56,7 @@ The app is a self-contained `index.html` with embedded CSS, JavaScript and large
 
 The course view offers course-only or full prerequisite queues. The planner always includes prerequisites and checked mastery. It stores the selected route as course ID and variant pairs, a resource focus and mastery levels. Re-adding an identical route can update its mastery choices. Changing priorities changes the order of first occurrence. Removing a goal retains any levels needed by remaining goals.
 
-The browser stores named plans under `eve.personalPlans.v1`. An `eve-plan-1` JSON export contains one plan. Import creates a separate copy. Offline and hosted copies may have separate storage. Avoid destructive migrations. Currently named plans do not represent verified character skill records.
+Before v1.3.0, the browser stored named plans under `eve.personalPlans.v1`; v1.3.0 copies them into `eve.personalPlans.v2` and retains the old value for recovery. An `eve-plan-1` JSON export contains one plan. Import creates a separate copy. Offline and hosted copies may have separate storage. Avoid destructive migrations. Currently named plans do not represent verified character skill records.
 
 Since v1.2.5, the planner has a static Training progress footer with an unfilled rail and Completed, In training and Remaining legend. The maintainer explicitly chose a placeholder until EVE integration is available, rather than manual percentages or skill tracking, and approved preview `f29e6e3` for release. It shows Awaiting EVE integration, including for empty plans, and makes no JavaScript, storage or export changes. It has no numeric progress or progress controls. Profile ownership and integration timing remain under discussion; this approval does not authorize a manual character tracker or a later release. See [placeholder validation](docs/plan-progress-placeholder-validation.md).
 
@@ -88,7 +95,7 @@ Time estimates assume zero prior training at 1,800 SP/h Omega and 900 SP/h Alpha
 
 1. Read [AGENTS.md](AGENTS.md). Check the branch and working tree. Preserve these two local handoff files if still untracked.
 2. Confirm GitHub access from the new session. The maintainer verified ADMIN in Windows PowerShell. The earlier sandbox could read the repo but could not use stored credentials for Git pushes. Check `gh api user --jq .login`, `gh repo view mcaydru-alt/eve-skill-plans --json viewerPermission` and `git push --dry-run origin HEAD:development` from the repository. A dry run makes no remote change. A successful real push remains separate evidence. Prefer direct Git over Chrome uploads.
-3. The current milestone is [v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2). Confirm the latest release status on GitHub when resuming. Character assignment, protected migration and progress are authorized on development; **no merge or release is authorized**.
-4. Review the integrated planner with the maintainer's developer application and the new `index.html` callback. The earlier real-character prototype checklist passed, but the new integrated callback and plan progress still need live review. Preserve legacy recovery data and exports. Manual tracking, persistent skill/token caches and later roadmap features are not in the approved scope. Integration was originally proposed for v2.0.0; reconcile that milestone only after the maintainer settles release scope and timing.
+3. The maintainer explicitly approved build `d6aded7` for main and **v1.3.0** after reporting all integrated real-character checks passed, then supplied the public Client ID and confirmed the production callback. Finish PR #13, tagging, deployment verification and closing milestone #2 as needed. Check GitHub first; do not request the same release approval again.
+4. After v1.3.0 is published, v1.4.0 is next for planning only. Preserve legacy recovery data and exports. Manual tracking, persistent skill/token caches, EVE queue writes and later roadmap features remain unapproved. Read-only integration moved forward from the original v2.0.0 proposal; that future milestone needs maintainer rescoping.
 
 See [ROADMAP.md](ROADMAP.md) for later milestones, [README.md](README.md) for pilot instructions and [CHANGELOG.md](CHANGELOG.md) for release history. Keep this handoff free of credentials, private pilot information and internal corporation material.

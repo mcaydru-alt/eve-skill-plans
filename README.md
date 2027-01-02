@@ -2,7 +2,7 @@
 
 **[Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/)** · [Report a bug or suggest a change](https://github.com/mcaydru-alt/eve-skill-plans/issues/new/choose) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.2.5, from your first fleet to capital ships and corporation leadership. You can use it without signing in or connecting an EVE account.
+Pick a ship or activity and build a training queue you can copy into EVE Online. The catalog includes **292 courses and 10 activity paths** in v1.3.0, from your first fleet to capital ships and corporation leadership. You can use it without signing in, or optionally connect an EVE character to track progress against saved plans.
 
 ## Start from Home
 
@@ -38,14 +38,24 @@ Training times are estimates. Your existing skills, clone state, attributes and 
 1. Open a course, select your ship or role and check any optional mastery skills you want. Select **Add to Training Plan**. If you have multiple plans, choose the destination in the pop-up and select **Add to plan**. The planner always includes prerequisites, even when the course view shows **This course only**.
 2. Add another goal. Each goal keeps its own specialization. Adding the same route again lets you update its mastery choices.
 3. Open **My Training Plan**. Drag goals or use the arrows to change priorities. Expand **Training order** to see the required courses. Shared levels count once and stay in the queue while another goal needs them.
-4. Check the combined SP, time and clone requirements. Estimates start from zero at 1,800 SP per hour for Omega and 900 for Alpha. The planner does not read your character's skills.
+4. Check the combined SP, time and clone requirements. Full-plan estimates start from zero at 1,800 SP per hour for Omega and 900 for Alpha. Optional character progress compares the plan with a read-only EVE snapshot.
 5. Select **Copy queue** or copy numbered batches of up to 150 levels in order. In EVE, use **Import from Clipboard** and check the result before training.
 
-A **Training progress** placeholder at the bottom of My Training Plans shows Completed, In training and Remaining indicators. It displays **Awaiting EVE integration** and an unfilled bar until character progress data becomes available. It is visible for empty and populated plans and is included in [v1.2.5](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.5). See the [placeholder validation](docs/plan-progress-placeholder-validation.md).
+### Connect a character and track progress
+
+1. In **My Training Plans**, expand **Connect or refresh an EVE character** and choose **Log in with EVE Online**. Select a character and approve the two read permissions for skills and skill queue. Pilots do not need their own developer application.
+2. Choose that character under **Track progress for**. Assignment is explicit for each plan; signing in does not assign other plans. Existing, new and imported plans start **Unassigned**.
+3. Check **Training progress**: white is trained SP including partial levels, blue is required SP already in the EVE queue, and grey is required SP not queued. Shared prerequisite and selected mastery levels count once. The percentage is weighted by SP, and a separate line identifies training at snapshot time.
+4. Use **Refresh snapshot** for a new read. EVE may return cached data; the bar does not advance from the local clock. Only one character is connected at a time, and a plan assigned to another character asks you to connect its owner.
+5. Use **Copy remaining queue** to omit completed levels while retaining partial and queued levels. Long remaining queues have ordered batches of at most 150 levels. The full **Copy queue** and original plan goals stay available.
+
+Character names and assignments save in this browser. Skills, EVE queues and access tokens stay in memory and clear on disconnect, reload, leaving or expiry; reconnect to restore progress. EVE sign-in does not sync or back up website plans. The catalog remains usable offline without an account. See [character progress, privacy and recovery](docs/character-progress.md).
 
 ### Save or move a plan
 
 Use **New plan** to keep separate goals for different characters or roles. The active plan saves automatically in this browser when local storage is available. **Export plan** saves a JSON backup. **Import plan** opens a separate copy. Export each plan before clearing browser data, switching devices or moving an offline copy.
+
+Existing saves upgrade into a separate versioned book, retaining the original save for recovery. Names, goal order, routes, variants, resource choices, mastery and active selection are preserved. JSON backups keep the `eve-plan-1` format with name and goals only; character assignments and snapshots are not included. Imported plans therefore start unassigned.
 
 The **How your plans are saved** panel in My Training Plans explains that normal website updates keep saved plans. Plan contents are not uploaded or shared by the catalog, and plans do not sync between devices, browsers or browser profiles. Clearing site data or closing a private/incognito session can remove plans. A different domain uses separate storage; offline files and previews may do so too. Keep a JSON export of each named plan as a backup.
 
@@ -75,7 +85,7 @@ This is an unofficial community project, independent of CCP Games and EVE Univer
 
 ## Development checks
 
-The maintainer has now approved character assignment and calculated progress **on development only**, after passing the real-character sign-in checklist. My Training Plans offers a character selector, SP-weighted Trained / In EVE queue / Not queued progress and a separate remaining queue. Existing plans migrate to a new local book, start unassigned and retain the untouched original save for recovery. Legacy `eve-plan-1` backups and full copy queues remain compatible. Character names/assignments save locally; skill snapshots and tokens clear on disconnect or reload. See [usage, callback change and recovery](docs/character-progress.md) and [validation](docs/character-progress-validation.md). No main merge or release is approved.
+The maintainer approved tested build `d6aded7` for the v1.3.0 release after passing the integrated real-character assignment and progress checks. See [usage and recovery](docs/character-progress.md) and [validation](docs/character-progress-validation.md). Development uses the permanent `development` branch; `main` remains the GitHub Pages production branch.
 
 The earlier **read-only EVE connection prototype** remains available at `http://localhost:8765/eve-prototype.html`, with its original callback and setup. It reads one character's skills and queue on a separate page and does not access saved plans. For assigned-plan progress, use `http://localhost:8765/index.html#plans` and register the `index.html` callback instead. Both reuse the same public Client ID and need no client secret. See [earlier prototype setup](docs/eve-integration-prototype.md).
 
@@ -94,6 +104,6 @@ $env:CATALOG_BROWSER = 'msedge'
 npm test
 ```
 
-Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.4 or later, including the Soldier of Fortune ordering, Home, Doctrine Fits and Use Offline. See [career ordering validation](docs/soldier-of-fortune-review.md), [offline-help validation](docs/offline-help-validation.md), [Home and Doctrine Fits validation](docs/home-page-validation.md), and [plan chooser validation](docs/plan-chooser-validation.md) for the relevant release checks.
+Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite covers v1.3.0 character assignment/progress and the existing planner, Soldier of Fortune ordering, Home, Doctrine Fits and Use Offline. See [character progress validation](docs/character-progress-validation.md) for the release checks.
 
 The EVE prototype tests always use the local development files and mocked EVE responses; `CATALOG_URL` applies only to the planner suite. After changing prototype source, run `npm run build:prototype` before testing. Both suites run with `npm test`. See [EVE prototype validation](docs/eve-integration-validation.md).

@@ -3,12 +3,15 @@ import { createRemoteJWKSet, jwtVerify, customFetch as joseFetch } from 'jose';
 import catalog from './catalog-skills.json';
 import buttonImage from './eve-sso-login.png';
 import { installPlannerTracking } from './planner-tracking.js';
+import siteConfig from './site-config.json';
 import { SCOPES, COMPATIBILITY_DATE, PENDING_KEY, CONFIG_KEY, validateSnapshot, queueStatus, validPending } from './eve-data.mjs';
 
 const ISSUER = 'https://login.eveonline.com';
 const AS = Object.freeze({ issuer: ISSUER, authorization_endpoint: ISSUER + '/v2/oauth/authorize', token_endpoint: ISSUER + '/v2/oauth/token' });
 const $ = id => document.getElementById(id);
 const plannerMode = !!window.catalogPlanner;
+const configuredClient = plannerMode && location.origin === siteConfig.origin && location.pathname.startsWith(siteConfig.path) &&
+  /^[a-zA-Z0-9_-]{8,128}$/.test(siteConfig.clientId) ? siteConfig.clientId : '';
 const callback = plannerMode ? new URL('index.html', location.href).href.split(/[?#]/)[0] : location.origin + location.pathname;
 // Consume sensitive URL parameters before the first await or outgoing request.
 const responseParams = new URLSearchParams(location.search);
@@ -132,7 +135,7 @@ function handleFailure(error, op, authenticating) {
   }
 }
 async function connect() {
-  const clientId = $('clientId').value.trim();
+  const clientId = configuredClient || $('clientId').value.trim();
   if (!/^[a-zA-Z0-9_-]{8,128}$/.test(clientId)) { setStatus('Enter the public Client ID from your EVE developer application.', true); $('clientId').focus(); return; }
   stop(); const op = begin();
   try {
@@ -158,7 +161,7 @@ async function finishSignIn() {
   try {
     let pending;
     try { pending = JSON.parse(sessionStorage.getItem(PENDING_KEY)); } finally { cleanPending(); }
-    if (!validPending(pending, callback, Date.now())) throw Error('No matching sign-in');
+    if (!validPending(pending, callback, Date.now()) || (configuredClient && pending.clientId !== configuredClient)) throw Error('No matching sign-in');
     $('clientId').value = pending.clientId;
     const client = { client_id: pending.clientId };
     const params = oauth.validateAuthResponse(AS, client, responseParams, pending.state);
@@ -215,10 +218,11 @@ $('refresh').addEventListener('click', async () => {
 // Returning from the browser's page cache must not restore a live bearer token or pilot data.
 addEventListener('pagehide', () => { generation++; controller?.abort(); clearTimeout(expiryTimer); connection = null; clearSnapshot(); });
 addEventListener('pageshow', event => { if (event.persisted) { stop(); setStatus('This page was restored. Sign in again to connect a character.'); } });
-try { $('clientId').value = localStorage.getItem(CONFIG_KEY) || ''; }
+try { $('clientId').value = configuredClient || localStorage.getItem(CONFIG_KEY) || ''; }
 catch { $('storageWarning').hidden = false; }
+if (configuredClient) { $('clientSetup').hidden = true; $('developerSetup').hidden = true; }
 controls();
 if (!secure) {
   cleanPending(); setStatus('To use EVE sign-in, run node scripts/preview.cjs and open http://localhost:8765/' + (plannerMode ? 'index.html#plans' : 'eve-prototype.html') + '. The catalog and saved plans still work offline.', true);
 } else if (isCallback) { if (plannerMode) $('eveConnection').open = true; finishSignIn(); }
-else { cleanPending(); setStatus('Not connected. Set up your developer application below, then sign in with EVE.'); }
+else { cleanPending(); setStatus(configuredClient ? 'Not connected. Sign in with EVE, then choose a character for this plan.' : 'Not connected. Set up your developer application below, then sign in with EVE.'); }

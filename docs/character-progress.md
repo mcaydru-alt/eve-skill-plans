@@ -1,8 +1,14 @@
 # Character assignments and training progress
 
-Development preview after v1.2.5. The maintainer reported that all real-character prototype checks passed and authorized character assignment and plan progress on `development`. This does not authorize a merge to `main` or a release.
+Included in v1.3.0. The maintainer reported all integrated real-character assignment and progress checks passed and approved tested build `d6aded7` for main and release on 2 January 2027.
 
-## Review the new planner
+## Use the published planner
+
+Open [My Training Plans](https://mcaydru-alt.github.io/eve-skill-plans/index.html#plans), expand **Connect or refresh an EVE character**, then choose **Log in with EVE Online**. The shared site supplies its public Client ID; pilots do not create developer applications or enter credentials in this tool. Select a character and approve only the skill and skill-queue read permissions on EVE's website.
+
+Choose that character under **Track progress for** for each plan you want to track. Signing in never assigns plans automatically. Existing, new and imported plans start unassigned. Use Refresh snapshot for a new read; collapse the connection section while planning.
+
+## Local development setup
 
 Run `node scripts/preview.cjs` and open [My Training Plans](http://localhost:8765/index.html#plans). The catalog still works as a self-contained offline `index.html`; only sign-in and fresh EVE reads require the local server or HTTPS and an internet connection. No dependency installation is needed for the preview ZIP.
 
@@ -14,7 +20,7 @@ Run `node scripts/preview.cjs` and open [My Training Plans](http://localhost:876
 
 Only one character is connected at a time. To switch, Disconnect and sign in with the other character. Assignments for every character remain saved. A plan assigned to a different character asks you to connect its owner instead of displaying another character's progress.
 
-For a future published version, the corresponding integrated callback would be `https://mcaydru-alt.github.io/eve-skill-plans/index.html`, registered exactly. Nothing in this request publishes that callback or changes main. Continue local review until publication is explicitly approved. See the [EVE SSO documentation](https://developers.eveonline.com/docs/services/sso/) for PKCE and callback registration.
+The site owner's production callback is `https://mcaydru-alt.github.io/eve-skill-plans/index.html`, registered exactly. `prototype/site-config.json` contains only the public Client ID and allowed site origin/path; never add a client secret there. Rebuild after changing it. The shared site uses its configured ID and hides developer setup; localhost keeps the development controls and remembered local ID. See the [EVE SSO documentation](https://developers.eveonline.com/docs/services/sso/) for PKCE and callback registration.
 
 ## What the bar means
 

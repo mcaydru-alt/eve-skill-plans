@@ -1,10 +1,10 @@
 # Character assignment and progress validation
 
-Development work after the maintainer reported all real-character checks for prototype `0970650` passed. The current request authorizes plan assignment/progress on development and explicitly prohibits merging to main. See [usage and recovery](character-progress.md).
+Release validation for v1.3.0. The maintainer reported all prototype and integrated assignment/progress checks passed, including sign-in after correcting the registered callback, and explicitly approved build `d6aded7` for main and release on 2 January 2027. See [usage and recovery](character-progress.md).
 
 ## Automated validation
 
-The final suite contains **31 planner regressions and 40 sign-in/progress tests**. **All 71 passed in Edge and all 71 passed in Chrome.**
+The final release suite contains **31 planner regressions and 41 sign-in/progress tests**. **All 72 passed in Edge and all 72 passed in Chrome.** The additional release check covers the configured production origin and pilot sign-in flow.
 
 Commands run from this checkout:
 
@@ -36,14 +36,18 @@ Coverage includes:
 
 Screenshots under ignored `test-results/character-progress-*.png` contain synthetic pilots only. Static review also checks unique DOM IDs, one embedded integration block, reproducible builds, unchanged curriculum literals, exact archive contents and `git diff --check`.
 
-## Live review still needed
+## Release configuration
 
-- [ ] Register `http://localhost:8765/index.html` in the existing developer application, keep the same public Client ID and two read scopes, then sign in from My Training Plans.
-- [ ] Confirm every pre-existing plan is present and initially Unassigned. Assign a character deliberately; confirm other plans keep their owners.
-- [ ] Compare trained levels, SP progress, queue coverage and the training-at-snapshot entry with the game. Refresh may return cached ESI data. Check a partially trained skill and a queued level if available.
-- [ ] Compare the full queue with Copy remaining queue, and verify completed levels are omitted only from the latter. Review copied queues in game before importing.
-- [ ] Refresh, disconnect/reconnect, switch characters and reload. Assignments should persist; disconnected plans should request their owner rather than show another character's progress.
-- [ ] Export an old plan, import it as a new unassigned copy and confirm its routes, resource choices and mastery. Keep personal backups before clearing browser data.
-- [ ] Review the narrow layout and approve the tested development version separately before any main merge or release.
+The maintainer supplied the application’s public Client ID and confirmed registration of `https://mcaydru-alt.github.io/eve-skill-plans/index.html`. A fresh unauthenticated PKCE authorization request was accepted with HTTP 302 to `/account/logon`, without accessing character data. The production-origin browser test checks the configured ID, exact callback, hidden developer fields, two scopes, verified mock sign-in and assigned-plan progress.
 
-The maintainer's earlier real-character prototype pass is recorded as user-reported. Automated tests validate the integrated callback flow with mocks; the new `index.html` callback and real in-game plan/SP comparison have not yet been tested with their application. Production hosting, Firefox/Safari, real mobile devices and live Alpha/Omega/expert-system combinations remain untested. No character-specific ETA, live clock projection, persistent skill cache, manual progress entry, EVE queue write, release or production deployment is included.
+## Maintainer live review — passed
+
+- [x] Register `http://localhost:8765/index.html` in the existing developer application, keep the same public Client ID and two read scopes, then sign in from My Training Plans.
+- [x] Confirm every pre-existing plan is present and initially Unassigned. Assign a character deliberately; confirm other plans keep their owners.
+- [x] Compare trained levels, SP progress, queue coverage and the training-at-snapshot entry with the game. Refresh may return cached ESI data. Check a partially trained skill and a queued level if available.
+- [x] Compare the full queue with Copy remaining queue, and verify completed levels are omitted only from the latter. Review copied queues in game before importing.
+- [x] Refresh, disconnect/reconnect, switch characters and reload. Assignments should persist; disconnected plans should request their owner rather than show another character's progress.
+- [x] Export an old plan, import it as a new unassigned copy and confirm its routes, resource choices and mastery. Keep personal backups before clearing browser data.
+- [x] Review the narrow layout and approve the tested development version separately before any main merge or release.
+
+The maintainer reported every live checklist item above passed before approving the release. These are user-reported results; no private character records were captured in the repository. Release checks also cover the production-origin Client ID, hidden developer controls, exact public callback and mocked public sign-in/progress flow. Full public EVE consent with a real character remains a maintainer check after deployment. Firefox/Safari, real mobile devices and live Alpha/Omega/expert-system combinations have not been independently tested here. No character-specific ETA, clock projection, persistent skill cache, manual progress entry or EVE queue write is included.
