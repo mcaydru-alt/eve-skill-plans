@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://login.eveonline.com https://esi.evetech.net; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>EVE Character Connection · Development Prototype</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#08151e;color:#e5eff5;font-size:15px;line-height:1.5}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:28px 22px 48px}a{color:#70d9cb}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffca78;outline-offset:3px}h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:10px 0}h2{font-size:1.2rem;margin:0 0 10px}p{margin:8px 0 14px}.muted{color:#acd0e3}.badge{color:#ffca78;font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.panel{background:#102430;border:1px solid #2d4e60;border-radius:10px;padding:20px;margin-top:18px}.intro{max-width:78ch}.notice{border-left:4px solid #70d9cb}.error{border-color:#ffca78!important;color:#ffe0b0}#status{padding:12px 15px;border:1px solid #2d4e60;background:#0b1d28;border-radius:6px;overflow-wrap:anywhere}label{display:block;font-weight:650;margin-bottom:6px}input{background:#081b26;color:#e5eff5;border:1px solid #486577;border-radius:5px;padding:11px;font:inherit;width:100%;max-width:540px}button{font:inherit;font-weight:650;border:1px solid #486577;border-radius:6px;padding:10px 16px;background:#183141;color:#e5eff5;cursor:pointer}button:disabled{opacity:.5;cursor:default}#connect{padding:0;border:0;background:transparent;line-height:0}#ssoImage{width:270px;max-width:100%;height:auto;min-height:45px}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.fieldHelp{font-size:.9rem;color:#acd0e3;margin:6px 0}.stats{display:flex;gap:10px 28px;flex-wrap:wrap;color:#70d9cb;font-weight:650}summary{cursor:pointer;font-weight:650;color:#ffca78}details>div{padding-top:12px}li{margin:8px 0}code{color:#d3e8f0;overflow-wrap:anywhere}pre{white-space:pre-wrap;padding:12px;background:#081b26;border-radius:5px}.tableWrap{max-height:400px;overflow:auto;margin-top:14px;border:1px solid #2d4e60;border-radius:6px}table{width:100%;border-collapse:collapse;font-size:.93rem}caption{text-align:left;padding:10px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #2d4e60}th{background:#183141;position:sticky;top:0;z-index:1}td:first-child{font-weight:600}footer{margin-top:24px;font-size:.85rem;color:#acd0e3}[hidden]{display:none!important}@media(max-width:600px){main{padding:18px 12px 32px}.panel{padding:15px}.tableWrap{max-height:330px}th,td{padding:8px;font-size:.85rem}.stats{display:block}}
+</style>
+<script type="module" src="prototype/eve-auth.bundle.js"></script>
+</head>
+<body><main>
+<a href="index.html#plans">← Back to My Training Plans</a>
+<p class="badge">Development prototype · Read-only</p>
+<h1>EVE character connection</h1>
+<p class="intro">Connect one character to check their trained skills and EVE skill queue. This is the first step toward character profiles and training progress.</p>
+<section class="panel notice" aria-label="Your plans and privacy">
+<p><strong>Your saved plans stay as they are.</strong> This prototype does not assign characters to plans, change queues or upload your saved plans. The catalog remains available without signing in.</p>
+<p class="muted">The character snapshot and access token stay in this page’s memory. Reloading, leaving or disconnecting clears them. No character data is saved between sessions. EVE sign-in does not back up or sync website plans.</p>
+</section>
+<section class="panel" aria-labelledby="connectionTitle">
+<h2 id="connectionTitle">Connect a character</h2>
+<p>Requested access: read trained skills and read the skill queue. Sign-in and character selection happen on EVE’s website.</p>
+<label for="clientId">Developer application Client ID</label>
+<input id="clientId" type="text" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="clientHelp">
+<p id="clientHelp" class="fieldHelp">Enter the public Client ID. This preview remembers it in this browser. Never enter a client secret, password or token here.</p>
+<p id="storageWarning" class="error" hidden>Browser storage is unavailable. The Client ID cannot be remembered; sign-in also requires temporary session storage.</p>
+<div class="actions"><button id="connect" type="button" aria-label="Log in with EVE Online" disabled><img id="ssoImage" alt="Log in with EVE Online" width="270" height="45"></button><button id="refresh" type="button" disabled>Refresh snapshot</button><button id="disconnect" type="button" disabled>Disconnect</button></div>
+<p id="status" role="status" aria-live="polite">Loading prototype… If this message stays visible, run node scripts/preview.cjs and open http://localhost:8765/eve-prototype.html.</p>
+<noscript><p class="error">EVE sign-in requires JavaScript. Open index.html to use the offline catalog.</p></noscript>
+</section>
+<details class="panel" open><summary>Set up sign-in for this preview</summary><div>
+<ol><li>In <a href="https://developers.eveonline.com/applications" target="_blank" rel="noopener noreferrer">EVE Developer Applications</a>, create an application for this development prototype. Use the authorization code flow with PKCE; no client secret is needed in the browser.</li>
+<li>Enable only these two scopes:<pre>esi-skills.read_skills.v1
+esi-skills.read_skillqueue.v1</pre></li>
+<li>Register this exact callback URL:<pre id="callbackUri">http://localhost:8765/eve-prototype.html</pre>For local testing, start the included server with <code>node scripts/preview.cjs</code> and use <code>localhost</code>, not a file URL or a different hostname.</li>
+<li>Copy the application’s public Client ID into the field above, then choose Log in with EVE Online. No account password or client secret belongs in this tool.</li></ol>
+<p class="muted">A localhost preview has separate browser storage from the public catalog. Your hosted plans remain there. You can export and import a JSON copy if you want to use a plan locally.</p>
+<p><a href="docs/eve-integration-prototype.md">Full setup and prototype limits</a> · <a href="https://developers.eveonline.com/docs/services/sso/" target="_blank" rel="noopener noreferrer">EVE sign-in documentation</a></p>
+</div></details>
+<section id="character" hidden aria-labelledby="characterName">
+<div class="panel"><h2 id="characterName"></h2><p id="characterId" class="muted"></p><div class="stats"><span id="totalSP"></span><span id="unallocatedSP"></span></div><p id="fetched"></p><p id="expires" class="muted"></p><p class="muted">This is a fetched snapshot, not a live feed. Refresh reads both skills and queue together; EVE may return its cached response. Trained and active levels can differ. They do not establish clone subscription status.</p></div>
+<div class="panel"><h2>Skill queue</h2><p id="queueCount" class="muted"></p><p id="emptyQueue" hidden>EVE returned an empty queue.</p><div class="tableWrap"><table><caption>Queue order and timing as returned by EVE</caption><thead><tr><th scope="col">Order</th><th scope="col">Skill</th><th scope="col">Target level</th><th scope="col">Status at fetch</th><th scope="col">Finish time</th></tr></thead><tbody id="queueRows"></tbody></table></div></div>
+<div class="panel"><h2>Trained skills</h2><p id="mapSummary" class="muted"></p><label for="skillSearch">Find a returned skill</label><input id="skillSearch" type="search" placeholder="Search skill names"><p id="skillCount" class="muted"></p><div class="tableWrap"><table><caption>Trained levels, active levels and current skill points</caption><thead><tr><th scope="col">Skill</th><th scope="col">Trained</th><th scope="col">Active</th><th scope="col">SP</th></tr></thead><tbody id="skillRows"></tbody></table></div></div>
+</section>
+<footer>Unofficial community tool, independent of CCP Games and EVE University. Disconnect clears this page’s connection; revoke the application in <a href="https://developers.eveonline.com/authorized-apps" target="_blank" rel="noopener noreferrer">EVE Authorized Applications</a> to withdraw consent at EVE. <a href="prototype/THIRD_PARTY_NOTICES.md">Third-party notices</a></footer>
+</main></body></html>

@@ -2,6 +2,10 @@
 
 [Open the catalog](https://mcaydru-alt.github.io/eve-skill-plans/) · [GitHub releases](https://github.com/mcaydru-alt/eve-skill-plans/releases)
 
+## Unreleased — development prototype
+
+- Added an optional read-only EVE SSO/ESI prototype, linked from My Training Plans. A separate page verifies one character, reads skills and queue, and displays snapshot timing and trained versus active levels. Includes public Client ID setup, PKCE sign-in, session expiry, refresh and disconnect. Tokens and character snapshots stay in memory; existing plan storage, JSON backups, copied queues and the progress placeholder are unchanged. No merge to main or release is authorized. See [setup and limits](docs/eve-integration-prototype.md).
+
 ## [v1.2.5](https://github.com/mcaydru-alt/eve-skill-plans/releases/tag/v1.2.5) — 31 December 2026
 
 - Added a Training progress placeholder at the bottom of My Training Plans, including empty plans. An unfilled bar and Completed, In training and Remaining legend reserve space for future EVE character integration. The placeholder shows no percentage, training status or progress controls; saved plans, queues and JSON backups are unchanged.

@@ -75,6 +75,8 @@ This is an unofficial community project, independent of CCP Games and EVE Univer
 
 ## Development checks
 
+Development now includes an optional **read-only EVE connection prototype**, linked beneath Training progress in My Training Plans. It reads one character's skills and queue on a separate page while leaving existing plans, exports and the progress placeholder unchanged. This preview needs an EVE developer application with a public Client ID; no client secret is used. Run `node scripts/preview.cjs` and open `http://localhost:8765/eve-prototype.html`. See [setup, privacy and prototype limits](docs/eve-integration-prototype.md). This is not part of the public v1.2.5 release and has not been approved for main.
+
 The catalog still runs directly from `index.html`. Browser tests use Node.js 20 or newer and Playwright:
 
 ```sh
@@ -91,3 +93,5 @@ npm test
 ```
 
 Tests use isolated browser contexts and disposable plans. They mock clipboard writes and save desktop, tablet and narrow-width screenshots under `test-results/`. To check a matching deployment, set `CATALOG_URL` to its catalog URL before running the tests. The current suite requires v1.2.4 or later, including the Soldier of Fortune ordering, Home, Doctrine Fits and Use Offline. See [career ordering validation](docs/soldier-of-fortune-review.md), [offline-help validation](docs/offline-help-validation.md), [Home and Doctrine Fits validation](docs/home-page-validation.md), and [plan chooser validation](docs/plan-chooser-validation.md) for the relevant release checks.
+
+The EVE prototype tests always use the local development files and mocked EVE responses; `CATALOG_URL` applies only to the planner suite. After changing prototype source, run `npm run build:prototype` before testing. Both suites run with `npm test`. See [EVE prototype validation](docs/eve-integration-validation.md).

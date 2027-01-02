@@ -34,18 +34,20 @@ My Training Plans ends with an unfilled Training progress bar and a Completed, I
 
 ## Next up
 
-[v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next for planning. Settle profile ownership of existing plans and backward-compatible import before implementation. Its scope and release timing remain subject to maintainer decisions.
+[v1.3.0 — Character Profiles and Progress Tracking](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) is next. The maintainer authorized a **read-only EVE integration prototype on development**, ahead of the original v2.0.0 proposal. It proves optional PKCE sign-in, verified character identity and skill/queue reads on a separate page. Existing plans remain unchanged; no migration, manual tracker, plan progress calculation, merge or release is authorized yet. See [prototype setup and limits](docs/eve-integration-prototype.md).
+
+Use this prototype to decide integration timing before building profiles. Plan for old plans to remain unassigned until a pilot chooses an owner; preserve existing exports and recovery data in any later migration. Final v1.3.0 scope and release timing remain maintainer decisions.
 
 ## Planned releases
 
 | Version | Focus | What pilots will be able to do |
 | --- | --- | --- |
-| [v1.3.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) | Character Profiles and Progress Tracking | Keep separate local profiles, record completed levels and see remaining SP and time. |
+| [v1.3.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/2) | Character Profiles and Progress Tracking | Proposed: organize plans by character and use EVE skill snapshots for progress. Read-only connection prototype in development; profile migration and progress still require scope approval. |
 | [v1.4.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/3) | Career Paths and Recommendations | Choose goals, clone state and preferences, then follow suggested milestones with explanations. |
 | [v1.5.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/4) | Ship and Doctrine Readiness | Compare skills against hulls and imported fits. Distinguish module skills from supporting skills and fitting simulation. Include only approved public doctrines with sources and review dates. |
 | [v1.6.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/5) | Training Optimization | Compare attributes, implants and remaps, estimate completion dates and identify required skillbooks. |
 | [v1.7.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/6) | E-UNI Learning Resources | Find relevant UniWiki guides, classes and official training resources alongside courses. |
-| [v2.0.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/7) | EVE Online Character Integration | Opt in to read-only EVE SSO and ESI skill and queue updates after a privacy and hosting review. |
+| [v2.0.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/7) | EVE Online Character Integration | Original integration proposal. A read-only prototype is now authorized earlier on development; reconcile this milestone after the prototype review and production hosting decision. |
 | [v2.1.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/8) | Personalized Pilot Dashboard | See active goals, progress, accessible ships and suggested next steps. |
 | [v2.2.0](https://github.com/mcaydru-alt/eve-skill-plans/milestone/9) | Instructor and Mentor Tools | Share custom training paths, class preparation lists and voluntary progress summaries. |
 
